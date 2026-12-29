@@ -1,0 +1,132 @@
+{
+  "name": "cbs",
+  "title": {
+    "ja": "オランダ中央統計局（CBS）の小地域統計と境界",
+    "en": "Statistics Netherlands (CBS) regional statistics and boundaries"
+  },
+  "description": {
+    "ja": "オランダの近隣、地区、市と全国の人口・世帯（2019〜2026年）、住宅・事業所・社会保障・生活施設への道路距離（2019〜2025年）、個人所得（2019〜2024年）です。2024〜2026年は境界付きの表もあります。出典は CBS、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
+    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026."
+  },
+  "topics": {
+    "ja": [
+      "オランダ",
+      "人口",
+      "住宅",
+      "所得",
+      "境界",
+      "世帯",
+      "事業所",
+      "社会保障",
+      "施設までの距離"
+    ],
+    "en": [
+      "Netherlands",
+      "population",
+      "housing",
+      "income",
+      "boundaries",
+      "households",
+      "businesses",
+      "social security",
+      "access to services"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "NL"
+  ],
+  "licenses": [
+    {
+      "id": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "kwb2019",
+      "title": "CBS Kerncijfers wijken en buurten 2019",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2024/18/kerncijfers-wijken-en-buurten-2019"
+    },
+    {
+      "id": "kwb2020",
+      "title": "CBS Kerncijfers wijken en buurten 2020",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2020"
+    },
+    {
+      "id": "kwb2021",
+      "title": "CBS Kerncijfers wijken en buurten 2021",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2021"
+    },
+    {
+      "id": "kwb2022",
+      "title": "CBS Kerncijfers wijken en buurten 2022",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2025/13/kerncijfers-wijken-en-buurten-2022"
+    },
+    {
+      "id": "kwb2023",
+      "title": "CBS Kerncijfers wijken en buurten 2023",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2025/38/kerncijfers-wijken-en-buurten-2023"
+    },
+    {
+      "id": "kwb2024",
+      "title": "CBS Kerncijfers wijken en buurten 2024",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2024"
+    },
+    {
+      "id": "kwb2025",
+      "title": "CBS Kerncijfers wijken en buurten 2025",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2025"
+    },
+    {
+      "id": "kwb2026",
+      "title": "CBS Kerncijfers wijken en buurten 2026",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2026"
+    },
+    {
+      "id": "map2024",
+      "title": "Wijk- en Buurtkaart 2024",
+      "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1"
+    },
+    {
+      "id": "map2025",
+      "title": "Wijk- en Buurtkaart 2025",
+      "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1"
+    },
+    {
+      "id": "map2026",
+      "title": "Wijk- en Buurtkaart 2026",
+      "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "cbs",
+      "title": "Centraal Bureau voor de Statistiek",
+      "url": "https://www.cbs.nl/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "kadaster",
+      "title": "Kadaster",
+      "url": "https://www.kadaster.nl/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "update_frequency": "quarterly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "78f32cbd-fa4b-44b0-b64e-1daaecb3c720",
+  "repository": "https://github.com/queria-io/dataset-cbs",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
