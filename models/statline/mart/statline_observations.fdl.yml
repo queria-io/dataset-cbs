@@ -17,6 +17,24 @@ sources:
 - stat70675ned
 - stat83136NED
 - stat84575NED
+- stat70936ned
+- stat82235NED
+- stat83723NED
+- stat82472NED
+- stat80509ned
+- stat37852
+- stat71904ned
+- stat82469NED
+- stat03763
+- stat71097ned
+- stat70061ned
+- stat71554ned
+- stat80334ned
+- stat80444ned
+- stat85981NED
+- stat83694NED
+- stat70763ned
+- stat7425zuiv
 columns:
 - name: table_id
   title:
@@ -58,7 +76,7 @@ columns:
     ja: 期間の種類
     en: Period type
   description:
-    ja: JJは年、KWは四半期、MMは月、X0は2011年の再計算月を示します。
+    ja: JJは年、KWは四半期、MMは月、X0は2011年の再計算月、XXは図書館の集計範囲が異なる年次値です。
     en: Period type.
 - name: period_name
   title:

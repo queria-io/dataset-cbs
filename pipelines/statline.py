@@ -5,7 +5,7 @@ import re
 import time
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import build_opener
 from urllib.robotparser import RobotFileParser
 
@@ -20,6 +20,24 @@ TABLES = {
     "70675ned": "住宅家賃の上昇率",
     "83136NED": "消費者物価指数",
     "84575NED": "電力需給",
+    "70936ned": "消費者物価指数の前年比",
+    "82235NED": "住宅戸数と増減",
+    "83723NED": "記録された犯罪",
+    "82472NED": "自動車保有台数",
+    "80509ned": "公的教育支出と修学助成",
+    "37852": "健康・生活習慣・医療・死因",
+    "71904ned": "農業の長期統計",
+    "82469NED": "公共図書館の長期統計",
+    "03763": "社会保障の長期統計",
+    "71097ned": "ストライキ",
+    "70061ned": "労働組合員",
+    "71554ned": "石炭・石炭製品の生産と貿易",
+    "80334ned": "新築住宅の建築費指数（産出価格）",
+    "80444ned": "新築住宅の建築費指数（投入価格）",
+    "85981NED": "マクロ経済指標",
+    "83694NED": "消費者信頼感・景気判断・購買意欲",
+    "70763ned": "公共図書館",
+    "7425zuiv": "生乳の受け入れと乳製品生産",
 }
 DATA = Path("data/statline")
 
@@ -63,20 +81,27 @@ class Client:
                 yield item
 
     def properties(self, table):
-        if not re.fullmatch(r"[A-Za-z0-9_]+", table):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", table):
             raise ValueError(table)
         info = self.get(ROOT + table + "/Properties")
         if info["Identifier"] != table or info["License"] != "https://creativecommons.org/licenses/by/4.0/":
             raise ValueError(f"{table}: 識別子またはライセンスの変更")
         return info
 
-    def snapshot(self, table):
-        info = self.properties(table)
+    def snapshot(self, table, entry=None):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", table):
+            raise ValueError(table)
         path = DATA / f"{table}.json"
         if path.exists():
             cached = json.loads(path.read_bytes())
-            if cached["Properties"] == info:
+            info = cached["Properties"]
+            if (entry and same_release(info, entry)
+                    and info["License"] == "https://creativecommons.org/licenses/by/4.0/"
+                    and len(cached["Observations"]) == entry["ObservationCount"]):
                 return cached
+        info = self.properties(table)
+        if entry and not same_release(info, entry):
+            raise ValueError(f"{table}: 目録と原表の更新時点が違います")
         names = {item["name"] for item in self.rows(table)}
         allowed = {"MeasureCodes", "PeriodenCodes", "GeslachtCodes", "LeeftijdCodes"}
         if any(n.endswith("Codes") and n not in allowed for n in names):
@@ -90,6 +115,27 @@ class Client:
         temp.write_text(json.dumps(result, ensure_ascii=False))
         temp.replace(path)
         return result
+
+
+def same_release(info, entry):
+    keys = ("Identifier", "Version", "ObservationCount", "Modified", "ObservationsModified", "Status")
+    return all(info[k] == entry[k] for k in keys)
+
+
+def write_catalog(entries):
+    catalog = {}
+    with (DATA / "catalog.csv").open("w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow("table_id title status data_type version modified_at observation_count source_url".split())
+        for entry in entries:
+            table = entry["Identifier"]
+            if not table or table in catalog or entry["ObservationCount"] < 0:
+                raise ValueError(f"目録のIDまたは件数が不正です: {table}")
+            writer.writerow([table, entry["Title"], entry["Status"], entry["DatasetType"],
+                             entry["Version"], entry["Modified"], entry["ObservationCount"],
+                             ROOT + quote(table, safe="")])
+            catalog[table] = entry
+    return catalog
 
 
 def measure_title(item, groups):
@@ -141,7 +187,9 @@ def export(snapshots):
 def fetch():
     DATA.mkdir(parents=True, exist_ok=True)
     client = Client()
-    export([client.snapshot(table) for table in TABLES])
+    catalog = write_catalog(client.rows("Datasets"))
+    # メモリに全原表を同時に載せず、1表ずつ変換する。
+    export(client.snapshot(table, catalog[table]) for table in TABLES)
 
 
 if __name__ == "__main__":

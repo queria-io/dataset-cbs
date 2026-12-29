@@ -2,6 +2,19 @@
 
 ## StatLine で全国の推移を調べる
 
+### 目録を検索する
+
+`cbs.statline.catalog` は CBS の全原表の目録です。included が真の原表には観測値があります。Regulier は通常の統計、Gediscontinueerd は更新終了、Vervallen は失効です。終了した原表には後継の統計と重複する期間があります。観測行数には非該当も含まれます。
+
+```sql
+SELECT status, count(*) AS tables, sum(observation_count) AS observations,
+       count(*) FILTER (WHERE included) AS loaded_tables
+FROM cbs.statline.catalog
+GROUP BY status ORDER BY status;
+```
+
+### 収録した統計
+
 CBS の [OData API](https://datasets.cbs.nl/odata/v1/CBS) から、下記の原表を取り込みます。各系列の開始時期は指標によって異なります。
 
 |分野|原表ID|開始年|
@@ -13,6 +26,24 @@ CBS の [OData API](https://datasets.cbs.nl/odata/v1/CBS) から、下記の原�
 |人口動態・国際移動|83474NED|1995|
 |中古住宅の取引|85773NED|1995|
 |労働参加・失業|80590ned|2003|
+|消費者物価指数の前年比|70936ned|1963|
+|住宅戸数と増減|82235NED|1921|
+|記録された犯罪|83723NED|1948|
+|自動車保有台数|82472NED|1927|
+|公的教育支出と修学助成|80509ned|1900|
+|健康・生活習慣・医療・死因|37852|1900|
+|農業の長期統計|71904ned|1851|
+|公共図書館の長期統計|82469NED|1900|
+|社会保障の長期統計|03763|1900|
+|ストライキ|71097ned|1901|
+|労働組合員|70061ned|1901|
+|石炭・石炭製品の生産と貿易|71554ned|1802|
+|新築住宅の建築費指数（産出価格）|80334ned|1914|
+|新築住宅の建築費指数（投入価格）|80444ned|1990|
+|マクロ経済指標|85981NED|2006|
+|消費者信頼感・景気判断・購買意欲|83694NED|2017|
+|公共図書館|70763ned|1999|
+|生乳の受け入れと乳製品生産|7425zuiv|1995|
 
 - `cbs.statline.series` は収録原表のバージョン・対象期間・観測行数・出典です。
 - `cbs.statline.measures` は指標の分類・定義・単位です。原表IDと指標コードで観測値に結合できます。
@@ -42,11 +73,11 @@ WHERE p.area_level = 'land'
 ORDER BY p.year;
 ```
 
-JJ は年、KW は四半期、MM は月です。消費者物価指数の X0 は2012年以降との比較用に再計算された2011年の月次値です。基準年の異なる指数や総数と内訳を混ぜず、原表の単位を確認してください。Definitief は確定、Voorlopig と NaderVoorlopig は暫定です。値の注記 None は注記なし、Impossible は非該当です。非該当の値は NULL にしています。
+JJ は年、KW は四半期、MM は月です。公共図書館の XX は同年で集計対象が異なる値です。period_name で対象を確認してください。消費者物価指数の X0 は2012年以降との比較用に再計算された2011年の月次値です。基準年の異なる指数や総数と内訳を混ぜず、原表の単位を確認してください。Definitief は確定、Voorlopig と NaderVoorlopig は暫定です。値の注記 None は注記なし、Impossible は非該当です。非該当の値は NULL にしています。
 
 ### 取得と更新
 
-API キーは不要です。`uv run python -m pipelines.statline woning` で原表名・IDを検索できます。ビルド時に各表の Properties を照合し、変更があれば再取得します。取得前後でバージョンが変わった場合、利用条件が CC BY 4.0 と異なる場合、観測件数が一致しない場合は停止します。新たな表を加えるときは pipelines/statline.py の TABLES、出典と各表の説明を更新します。現状では数値表の期間・性別・年齢に対応しています。
+API キーは不要です。`uv run python -m pipelines.statline woning` で原表名・IDを検索できます。ビルド時に目録のバージョン、件数、更新日時、更新状況を照合します。保存済みのデータが一致すれば再利用し、変更があればその表を再取得します。キャッシュがない環境では全対象表を取得します。取得前後でバージョンが変わった場合、利用条件が CC BY 4.0 と異なる場合、観測件数が一致しない場合は停止します。新たな表を加えるときは pipelines/statline.py の TABLES、出典と各表の説明を更新します。現状では数値表の期間・性別・年齢に対応しています。
 
 ## 地域統計と境界
 
@@ -119,7 +150,7 @@ uv と Git のある環境で `scripts/build.sh --local` を実行すると、�
 
 ## 出典と利用条件
 
-- CBS, [StatLine](https://datasets.cbs.nl/odata/v1/CBS/Datasets)。原表IDは上記の通りです。指標の階層を展開し、期間と区分のラベルを結合しました。
+- CBS, [StatLine](https://datasets.cbs.nl/odata/v1/CBS/Datasets)。生乳・乳製品の原表 7425zuiv は © RVO、出典 CBS。全原表の識別子・表名・更新状況・件数などを目録に収録しました。観測値を含めた原表IDは上記の通りです。指標の階層を展開し、期間と区分のラベルを結合しました。
 - CBS, Kerncijfers wijken en buurten [2019](https://www.cbs.nl/nl-nl/maatwerk/2024/18/kerncijfers-wijken-en-buurten-2019)・[2020](https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2020)・[2021](https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2021)・[2022](https://www.cbs.nl/nl-nl/maatwerk/2025/13/kerncijfers-wijken-en-buurten-2022)・[2023](https://www.cbs.nl/nl-nl/maatwerk/2025/38/kerncijfers-wijken-en-buurten-2023)・[2024](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2024)・[2025](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2025)・[2026](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2026)。公表値から年齢区分を集計し、地域コードで結びました。
 - Wijk- en Buurtkaart [2024](https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1)・[2025](https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1)・[2026](https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1)。© Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026。EPSG:28992 から WGS 84 の経度・緯度に変換しました。
 - データは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。出典・年・ライセンスを表示し、加工した場合はその内容を示してください。コードは [MIT](LICENSE.md) です。

@@ -17,6 +17,24 @@ sources:
 - stat70675ned
 - stat83136NED
 - stat84575NED
+- stat70936ned
+- stat82235NED
+- stat83723NED
+- stat82472NED
+- stat80509ned
+- stat37852
+- stat71904ned
+- stat82469NED
+- stat03763
+- stat71097ned
+- stat70061ned
+- stat71554ned
+- stat80334ned
+- stat80444ned
+- stat85981NED
+- stat83694NED
+- stat70763ned
+- stat7425zuiv
 columns:
 - name: table_id
   title:

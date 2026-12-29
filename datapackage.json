@@ -5,8 +5,8 @@
     "en": "Statistics Netherlands (CBS) regional and StatLine national statistics"
   },
   "description": {
-    "ja": "StatLine の人口・労働・住宅・物価・電力の全国統計と、2019年以降の市・地区・近隣の統計です。2024〜2026年は境界も収録しています。出典は CBS、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
-    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026. StatLine series cover population, labour, housing, consumer prices and electricity."
+    "ja": "StatLine の原表目録、人口・労働・住宅・医療・物価・農業などの全国統計と、2019年以降の市・地区・近隣の統計です。2024〜2026年は境界も収録しています。出典は CBS、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
+    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026. StatLine series cover population, labour, housing, consumer prices and electricity. Includes the StatLine catalog and selected historical series."
   },
   "topics": {
     "ja": [
@@ -144,6 +144,101 @@
       "id": "stat84575NED",
       "title": "CBS StatLine 84575NED 電力需給",
       "url": "https://datasets.cbs.nl/odata/v1/CBS/84575NED"
+    },
+    {
+      "id": "statcatalog",
+      "title": "CBS StatLine catalog",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/Datasets"
+    },
+    {
+      "id": "stat70936ned",
+      "title": "CBS StatLine 70936ned 消費者物価指数の前年比",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70936ned"
+    },
+    {
+      "id": "stat82235NED",
+      "title": "CBS StatLine 82235NED 住宅戸数と増減",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82235NED"
+    },
+    {
+      "id": "stat83723NED",
+      "title": "CBS StatLine 83723NED 記録された犯罪",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83723NED"
+    },
+    {
+      "id": "stat82472NED",
+      "title": "CBS StatLine 82472NED 自動車保有台数",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82472NED"
+    },
+    {
+      "id": "stat80509ned",
+      "title": "CBS StatLine 80509ned 公的教育支出と修学助成",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80509ned"
+    },
+    {
+      "id": "stat37852",
+      "title": "CBS StatLine 37852 健康・生活習慣・医療・死因",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/37852"
+    },
+    {
+      "id": "stat71904ned",
+      "title": "CBS StatLine 71904ned 農業の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/71904ned"
+    },
+    {
+      "id": "stat82469NED",
+      "title": "CBS StatLine 82469NED 公共図書館の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82469NED"
+    },
+    {
+      "id": "stat03763",
+      "title": "CBS StatLine 03763 社会保障の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/03763"
+    },
+    {
+      "id": "stat71097ned",
+      "title": "CBS StatLine 71097ned ストライキ",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/71097ned"
+    },
+    {
+      "id": "stat70061ned",
+      "title": "CBS StatLine 70061ned 労働組合員",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70061ned"
+    },
+    {
+      "id": "stat71554ned",
+      "title": "CBS StatLine 71554ned 石炭・石炭製品の生産と貿易",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/71554ned"
+    },
+    {
+      "id": "stat80334ned",
+      "title": "CBS StatLine 80334ned 新築住宅の建築費指数（産出価格）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80334ned"
+    },
+    {
+      "id": "stat80444ned",
+      "title": "CBS StatLine 80444ned 新築住宅の建築費指数（投入価格）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80444ned"
+    },
+    {
+      "id": "stat85981NED",
+      "title": "CBS StatLine 85981NED マクロ経済指標",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85981NED"
+    },
+    {
+      "id": "stat83694NED",
+      "title": "CBS StatLine 83694NED 消費者信頼感・景気判断・購買意欲",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83694NED"
+    },
+    {
+      "id": "stat70763ned",
+      "title": "CBS StatLine 70763ned 公共図書館",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70763ned"
+    },
+    {
+      "id": "stat7425zuiv",
+      "title": "CBS StatLine 7425zuiv © RVO 生乳の受け入れと乳製品生産",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/7425zuiv"
     }
   ],
   "contributors": [
