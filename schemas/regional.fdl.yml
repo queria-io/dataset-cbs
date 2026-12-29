@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: regional
+title:
+  ja: 地域統計
+  en: Regional statistics

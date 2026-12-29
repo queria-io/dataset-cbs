@@ -1,0 +1,118 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: regional.facility_access_by_area_annual
+title:
+  ja: 地域別の生活施設への道路距離
+  en: Access to local services by area
+description:
+  ja: CBS の2019〜2025年の統計です。1行が1年の1地域です。最寄りの施設まで自動車で通れる道路をたどった距離の住民平均です。フェリーを含みます。集計するときは地域の種類を指定してください。
+  en: CBS, 2019–2025. One row per year and area. Select one area level before aggregating.
+primary_key:
+- year
+- area_code
+sources:
+- kwb2019
+- kwb2020
+- kwb2021
+- kwb2022
+- kwb2023
+- kwb2024
+- kwb2025
+columns:
+- name: year
+  title:
+    ja: 統計年
+    en: Reference year
+  description:
+    ja: CBS の統計の対象年（西暦年）。地域コードはこの年の区割りに対応
+    en: Reference year for the reference geography.
+- name: area_level
+  title:
+    ja: 地域の種類
+    en: Area level
+  description:
+    ja: land は全国、gemeente は市、wijk は地区、buurt は近隣。CBS、year の区割り
+    en: Area level for the reference geography.
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 全国 NL00、市 GM、地区 WK、近隣 BU から始まる文字列。CBS、year の区割り
+    en: Area code for the reference geography.
+- name: area_name
+  title:
+    ja: 地域名
+    en: Area name
+  description:
+    ja: 当年のオランダ語表記。CBS、year の区割り
+    en: Area name for the reference geography.
+- name: municipality_code
+  title:
+    ja: 市コード
+    en: Municipality code
+  description:
+    ja: 地域が属する市の GM コード。全国は対象外。CBS、year の区割り
+    en: Municipality code for the reference geography.
+- name: municipality_name
+  title:
+    ja: 市名
+    en: Municipality name
+  description:
+    ja: 所属する市の名称。全国は対象外。CBS、year の区割り
+    en: Municipality name for the reference geography.
+- name: district_code
+  title:
+    ja: 地区コード
+    en: District code
+  description:
+    ja: 地区と近隣に付く WK コード。CBS、year の区割り
+    en: District code for the reference geography.
+- name: change_code
+  title:
+    ja: 前年からの変更区分
+    en: Change code
+  description:
+    ja: CBS の前年からの変更。1 は同じ区域、2 はコード変更、3 は境界変更、4 は陸水境界の更新。点は NULL
+    en: Change code for the reference geography.
+- name: average_gp_distance_km
+  title:
+    ja: 一般診療所までの平均距離
+    en: Average GP distance km
+  description:
+    ja: CBS の対象年。当年の最寄りの家庭医の診療所への道路距離の住民平均（km）。2020年から分院を除く
+    en: CBS g_afs_hp for the reference year.
+- name: average_supermarket_distance_km
+  title:
+    ja: 大型スーパーまでの平均距離
+    en: Average supermarket distance km
+  description:
+    ja: CBS の対象年。当年の150㎡以上の最寄りのスーパーへの道路距離の住民平均（km）
+    en: CBS g_afs_gs for the reference year.
+- name: average_daycare_distance_km
+  title:
+    ja: 保育施設までの平均距離
+    en: Average daycare distance km
+  description:
+    ja: CBS の対象年。当年の最寄りの乳幼児向け保育施設への道路距離の住民平均（km）
+    en: CBS g_afs_kv for the reference year.
+- name: average_primary_school_distance_km
+  title:
+    ja: 小学校までの平均距離
+    en: Average primary school distance km
+  description:
+    ja: CBS の対象年。当該学年の1月の最寄りの通常の小学校への道路距離の住民平均（km）
+    en: CBS g_afs_sc for the reference year.
+- name: average_primary_schools_within_3km
+  title:
+    ja: 道路距離3km以内の平均小学校数
+    en: Average primary schools within 3km
+  description:
+    ja: CBS の対象年。当該学年の1月に道路で3km以内にある通常の小学校数の住民平均（校）
+    en: CBS g_3km_sc for the reference year.
+- name: source_url
+  title:
+    ja: 出典のページ
+    en: Source page
+  description:
+    ja: 当年の CBS の原表と変数説明へのリンク。CBS、year の区割り
+    en: Source page for the reference geography.

@@ -1,0 +1,194 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: regional.indicators_by_area_annual
+title:
+  ja: 地域別の人口・住宅・所得と境界
+  en: Annual regional indicators and boundaries
+description:
+  ja: CBS の各年1月1日の地域ごとの統計です。1行が1年の1地域です。集計するときは year と area_level を指定してください。地区と近隣の人口は5人単位に丸めています。住宅と所得には区割りが同じ年の値だけを併記しています。
+  en: One row per area and year. Select one year and level before summing. Housing and income use comparable boundaries only.
+primary_key:
+- year
+- area_code
+sources:
+- kwb2024
+- kwb2025
+- kwb2026
+- map2024
+- map2025
+- map2026
+columns:
+- name: year
+  title:
+    ja: 統計年
+    en: Reference year
+  description:
+    ja: CBS の区割りと人口の基準年（西暦年）。CBS、year の区割り
+    en: Reference year for the reference geography.
+- name: area_level
+  title:
+    ja: 地域の種類
+    en: Area level
+  description:
+    ja: land は全国、gemeente は市、wijk は地区、buurt は近隣。CBS、year の区割り
+    en: Area level for the reference geography.
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 全国 NL00、市 GM、地区 WK、近隣 BU から始まる文字列。CBS、year の区割り
+    en: Area code for the reference geography.
+- name: area_name
+  title:
+    ja: 地域名
+    en: Area name
+  description:
+    ja: 当年のオランダ語表記。CBS、year の区割り
+    en: Area name for the reference geography.
+- name: municipality_code
+  title:
+    ja: 市コード
+    en: Municipality code
+  description:
+    ja: 地域が属する市の GM コード。全国は対象外。CBS、year の区割り
+    en: Municipality code for the reference geography.
+- name: municipality_name
+  title:
+    ja: 市名
+    en: Municipality name
+  description:
+    ja: 所属する市の名称。全国は対象外。CBS、year の区割り
+    en: Municipality name for the reference geography.
+- name: district_code
+  title:
+    ja: 地区コード
+    en: District code
+  description:
+    ja: 地区と近隣に付く WK コード。CBS、year の区割り
+    en: District code for the reference geography.
+- name: change_code
+  title:
+    ja: 前年からの変更区分
+    en: Change code
+  description:
+    ja: 1 は同じ区域、2 はコード変更、3 は境界変更、4 は陸地と水面の境界更新。全国は対象外。CBS、year の区割り
+    en: Change code for the reference geography.
+- name: population
+  title:
+    ja: 人口
+    en: Population
+  description:
+    ja: 1月1日の登録人口（人）。CBS、year の区割り
+    en: Population for the reference geography.
+- name: population_under_15
+  title:
+    ja: 15歳未満人口
+    en: Residents under 15
+  description:
+    ja: 1月1日の0〜14歳（人）。CBS、year の区割り
+    en: Residents under 15 for the reference geography.
+- name: population_15_64
+  title:
+    ja: 15〜64歳人口
+    en: Residents aged 15–64
+  description:
+    ja: 1月1日の15〜24歳、25〜44歳、45〜64歳の合計（人）。CBS、year の区割り
+    en: Residents aged 15–64 for the reference geography.
+- name: population_65_over
+  title:
+    ja: 65歳以上人口
+    en: Residents aged 65 and over
+  description:
+    ja: 1月1日の65歳以上（人）。2026年は65〜79歳と80歳以上の合計。CBS、year の区割り
+    en: Residents aged 65 and over for the reference geography.
+- name: households
+  title:
+    ja: 一般世帯数
+    en: Private households
+  description:
+    ja: 1月1日の施設世帯を除いた世帯数（世帯）。CBS、year の区割り
+    en: Private households for the reference geography.
+- name: area_ha
+  title:
+    ja: 総面積
+    en: Total area
+  description:
+    ja: 当年の水面を含む面積（ha）。CBS、year の区割り
+    en: Total area for the reference geography.
+- name: land_area_ha
+  title:
+    ja: 陸地面積
+    en: Land area
+  description:
+    ja: 当年の陸地の面積（ha）。CBS、year の区割り
+    en: Land area for the reference geography.
+- name: water_area_ha
+  title:
+    ja: 水面面積
+    en: Water area
+  description:
+    ja: 当年の水面の面積（ha）。CBS、year の区割り
+    en: Water area for the reference geography.
+- name: housing_year
+  title:
+    ja: 住宅統計年
+    en: Housing year
+  description:
+    ja: 住宅戸数と評価額の対象年（西暦年）。前年から境界が変わり照合できない場合は空欄。CBS、year の区割り
+    en: Housing year for the reference geography.
+- name: dwellings
+  title:
+    ja: 住宅戸数
+    en: Dwellings
+  description:
+    ja: housing_year の1月1日の住宅ストック（戸）。CBS、year の区割り
+    en: Dwellings for the reference geography.
+- name: average_woz_thousand_eur
+  title:
+    ja: 平均住宅評価額
+    en: Average WOZ value
+  description:
+    ja: housing_year の前年1月1日を評価基準日とする課税用の住宅評価額（千ユーロ）。売買価格とは異なる。CBS、year の区割り
+    en: Average WOZ value for the reference geography.
+- name: woz_status
+  title:
+    ja: 住宅評価額の公表状況
+    en: WOZ publication status
+  description:
+    ja: CBS 当該年。published 公表、unavailable 秘匿・不明・信頼性不足、not_applicable 非該当、boundary_change 接続不可
+    en: WOZ publication status for the reference geography.
+- name: income_year
+  title:
+    ja: 所得統計年
+    en: Income year
+  description:
+    ja: 所得の対象年（西暦年）。境界やコードが変わり照合できない場合は空欄。CBS、year の区割り
+    en: Income year for the reference geography.
+- name: income_per_resident_thousand_eur
+  title:
+    ja: 住民1人あたりの平均個人所得
+    en: Mean personal income per resident
+  description:
+    ja: income_year の一般世帯の全員を分母にした年間個人所得（千ユーロ、暫定値）。CBS、year の区割り
+    en: Mean personal income per resident for the reference geography.
+- name: income_status
+  title:
+    ja: 所得の公表状況
+    en: Income publication status
+  description:
+    ja: CBS 当該年。published 公表、unavailable 秘匿・不明・信頼性不足、not_applicable 非該当、boundary_change 接続不可
+    en: Income publication status for the reference geography.
+- name: geometry
+  title:
+    ja: 境界
+    en: Boundary
+  description:
+    ja: PDOK の当年の区域を経度・緯度（度、WGS 84）に変換。全国は空欄。PDOK、year の区割り
+    en: Boundary for the reference geography.
+- name: source_url
+  title:
+    ja: 出典のページ
+    en: Source page
+  description:
+    ja: 当年の CBS の原表と変数説明へのリンク。CBS、year の区割り
+    en: Source page for the reference geography.

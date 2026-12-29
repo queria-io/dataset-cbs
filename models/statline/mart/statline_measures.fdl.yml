@@ -1,0 +1,56 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statline.measures
+title:
+  ja: StatLine の指標と単位
+  en: StatLine measures and units
+description:
+  ja: 原表ごとの指標の定義です。観測値には原表IDと指標コードで結合します。
+  en: StatLine measures and units from CBS.
+primary_key:
+- table_id
+- measure_code
+sources:
+- statcatalog
+columns:
+- name: table_id
+  title:
+    ja: 原表ID
+    en: Source table ID
+  description:
+    ja: 統計表を識別するCBSの文字列。大文字と小文字を区別します。
+    en: Source table ID.
+- name: measure_code
+  title:
+    ja: 指標コード
+    en: Measure code
+  description:
+    ja: 同じ原表の中で指標を区別します。表をまたぐときは原表IDを併用します。
+    en: Measure code.
+- name: measure_name
+  title:
+    ja: 指標名
+    en: Measure with group hierarchy
+  description:
+    ja: 指標の分類を上位から並べ、末尾に原表の指標名を付けています。
+    en: Measure with group hierarchy.
+- name: unit
+  title:
+    ja: 単位
+    en: Original unit
+  description:
+    ja: 公表値の単位。千単位や百分率を原表の表記で示します。
+    en: Original unit.
+- name: decimals
+  title:
+    ja: 小数桁数
+    en: Display decimals
+  description:
+    ja: 公表時に表示する小数点以下の桁数です。
+    en: Display decimals.
+- name: definition
+  title:
+    ja: 指標の定義
+    en: Original measure definition
+  description:
+    ja: CBSによるオランダ語の説明。記載がなければ欠測です。
+    en: Original measure definition.

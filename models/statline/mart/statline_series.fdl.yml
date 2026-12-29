@@ -1,0 +1,76 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statline.series
+title:
+  ja: StatLine の収録原表
+  en: Selected StatLine tables
+description:
+  ja: 観測値を取り込んだ原表の対象期間、バージョン、件数、出典、ライセンスです。表名は原語で保持しています。
+  en: Selected StatLine tables from CBS.
+primary_key:
+- table_id
+sources:
+- statcatalog
+columns:
+- name: table_id
+  title:
+    ja: 原表ID
+    en: Source table ID
+  description:
+    ja: 統計表を識別するCBSの文字列。大文字と小文字を区別します。
+    en: Source table ID.
+- name: topic
+  title:
+    ja: 分野
+    en: Topic in Japanese
+  description:
+    ja: 日本語での検索補助用です。主な原表は個別に、ほかは表名の語句で分類しています。
+    en: Topic in Japanese.
+- name: title
+  title:
+    ja: 原表名
+    en: Original table title
+  description:
+    ja: CBSが付けたオランダ語の統計表名です。
+    en: Original table title.
+- name: coverage
+  title:
+    ja: 収録期間
+    en: Source coverage
+  description:
+    ja: CBSが示す原表全体の対象期間。指標により異なります。
+    en: Source coverage.
+- name: version
+  title:
+    ja: 原表のバージョン
+    en: Source version
+  description:
+    ja: 取得時のCBSのバージョン番号。改定の前後を区別できます。
+    en: Source version.
+- name: observation_count
+  title:
+    ja: 観測行数
+    en: Observation count
+  description:
+    ja: 欠測や非該当を含む原表の観測行数です。
+    en: Observation count.
+- name: source_url
+  title:
+    ja: 原表URL
+    en: Source URL
+  description:
+    ja: 出典であるCBSの統計表にアクセスするためのURLです。
+    en: Source URL.
+- name: attribution
+  title:
+    ja: 原表の出典
+    en: Original source credit
+  description:
+    ja: CBSの配布ファイルにあるSource欄です。再利用時は原表IDと併せて表示します。
+    en: Original source credit.
+- name: license_url
+  title:
+    ja: 利用条件のURL
+    en: Source license URL
+  description:
+    ja: 取得時にCBSの原表ごとに確認したライセンスのリンクです。
+    en: Source license URL.

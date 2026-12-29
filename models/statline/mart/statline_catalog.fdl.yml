@@ -1,0 +1,77 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statline.catalog
+title:
+  ja: StatLine の全原表目録
+  en: StatLine catalog
+description:
+  ja: CBSの目録に載る原表を1行ずつ示します。終了した統計も含みます。観測値まで取り込んだ原表は included で選べます。
+  en: One row per catalog entry, including discontinued tables. Filter on included
+    to select loaded observations.
+primary_key:
+- table_id
+sources:
+- statcatalog
+columns:
+- name: table_id
+  title:
+    ja: 原表ID
+    en: Source table ID
+  description:
+    ja: 統計表を識別するCBSの文字列。大文字と小文字を区別します。
+    en: Source table ID.
+- name: title
+  title:
+    ja: 原表名
+    en: Original table title
+  description:
+    ja: CBSが付けたオランダ語の統計表名です。
+    en: Original table title.
+- name: status
+  title:
+    ja: 更新状況
+    en: Source status
+  description:
+    ja: Regulierは通常、Gediscontinueerdは更新終了、Vervallenは失効を表します。
+    en: Source status.
+- name: data_type
+  title:
+    ja: 原表の値の種類
+    en: Data type
+  description:
+    ja: Numericは数値、Textは文字列、Mixedは両方を含む原表です。
+    en: Data type.
+- name: version
+  title:
+    ja: 原表のバージョン
+    en: Source version
+  description:
+    ja: 取得時のCBSのバージョン番号。改定の前後を区別できます。
+    en: Source version.
+- name: modified_at
+  title:
+    ja: 更新日時
+    en: Modification time
+  description:
+    ja: CBSの目録に記載された原表の最終更新日時です。
+    en: Modification time.
+- name: observation_count
+  title:
+    ja: 観測行数
+    en: Observation count
+  description:
+    ja: 欠測や非該当を含む原表の観測行数です。
+    en: Observation count.
+- name: source_url
+  title:
+    ja: 原表URL
+    en: Source URL
+  description:
+    ja: 出典であるCBSの統計表にアクセスするためのURLです。
+    en: Source URL.
+- name: included
+  title:
+    ja: 観測値の収録有無
+    en: Observations included
+  description:
+    ja: 観測値も収録した原表は真で、目録情報だけの原表は偽です。
+    en: Observations included.

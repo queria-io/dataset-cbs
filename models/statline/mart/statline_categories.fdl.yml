@@ -1,0 +1,50 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statline.categories
+title:
+  ja: StatLine の観測値別の分類
+  en: Classifications by observation
+description:
+  ja: 期間以外の分類軸ごとに1行です。原表IDと観測行IDで結合します。複数の軸をまとめて結合すると観測値が重複します。
+  en: Classifications by observation from CBS.
+primary_key:
+- table_id
+- observation_id
+- dimension_code
+sources:
+- statcatalog
+columns:
+- name: table_id
+  title:
+    ja: 原表ID
+    en: Source table ID
+  description:
+    ja: 統計表を識別するCBSの文字列。大文字と小文字を区別します。
+    en: Source table ID.
+- name: observation_id
+  title:
+    ja: 観測行ID
+    en: Observation ID within this version
+  description:
+    ja: 原表の同一バージョン内で行を識別する番号。改定時に変わることがあります。
+    en: Observation ID within this version.
+- name: dimension_code
+  title:
+    ja: 分類軸
+    en: Dimension identifier
+  description:
+    ja: 原表の地域・年齢・世帯構成などの分類軸の識別子です。
+    en: Dimension identifier.
+- name: category_code
+  title:
+    ja: 分類コード
+    en: Category code
+  description:
+    ja: 原表の分類軸内の区分を示す文字列です。先頭のゼロも保持します。
+    en: Category code.
+- name: category_name
+  title:
+    ja: 区分名
+    en: Category label
+  description:
+    ja: 原表のオランダ語の区分名で、総数や小計も含みます。
+    en: Category label.

@@ -1,0 +1,196 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: regional.population_by_area_annual
+title:
+  ja: 地域別の人口・世帯構成と人口動態
+  en: Population, households and vital events by area
+description:
+  ja: CBS の2019〜2026年の統計です。1行が1年の1地域です。人口と世帯は1月1日、出生・死亡は暦年の値です。地区・近隣の人数は5人単位に丸めています。集計するときは地域の種類を指定してください。
+  en: CBS, 2019–2026. One row per year and area. Select one area level before aggregating.
+primary_key:
+- year
+- area_code
+sources:
+- kwb2019
+- kwb2020
+- kwb2021
+- kwb2022
+- kwb2023
+- kwb2024
+- kwb2025
+- kwb2026
+columns:
+- name: year
+  title:
+    ja: 統計年
+    en: Reference year
+  description:
+    ja: CBS の統計の対象年（西暦年）。地域コードはこの年の区割りに対応
+    en: Reference year for the reference geography.
+- name: area_level
+  title:
+    ja: 地域の種類
+    en: Area level
+  description:
+    ja: land は全国、gemeente は市、wijk は地区、buurt は近隣。CBS、year の区割り
+    en: Area level for the reference geography.
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 全国 NL00、市 GM、地区 WK、近隣 BU から始まる文字列。CBS、year の区割り
+    en: Area code for the reference geography.
+- name: area_name
+  title:
+    ja: 地域名
+    en: Area name
+  description:
+    ja: 当年のオランダ語表記。CBS、year の区割り
+    en: Area name for the reference geography.
+- name: municipality_code
+  title:
+    ja: 市コード
+    en: Municipality code
+  description:
+    ja: 地域が属する市の GM コード。全国は対象外。CBS、year の区割り
+    en: Municipality code for the reference geography.
+- name: municipality_name
+  title:
+    ja: 市名
+    en: Municipality name
+  description:
+    ja: 所属する市の名称。全国は対象外。CBS、year の区割り
+    en: Municipality name for the reference geography.
+- name: district_code
+  title:
+    ja: 地区コード
+    en: District code
+  description:
+    ja: 地区と近隣に付く WK コード。CBS、year の区割り
+    en: District code for the reference geography.
+- name: change_code
+  title:
+    ja: 前年からの変更区分
+    en: Change code
+  description:
+    ja: CBS の前年からの変更。1 は同じ区域、2 はコード変更、3 は境界変更、4 は陸水境界の更新。点は NULL
+    en: Change code for the reference geography.
+- name: population
+  title:
+    ja: 人口
+    en: Population
+  description:
+    ja: CBS の対象年。1月1日の登録人口（人）
+    en: CBS a_inw for the reference year.
+- name: male_population
+  title:
+    ja: 男性人口
+    en: Male population
+  description:
+    ja: CBS の対象年。1月1日の男性（人）
+    en: CBS a_man for the reference year.
+- name: female_population
+  title:
+    ja: 女性人口
+    en: Female population
+  description:
+    ja: CBS の対象年。1月1日の女性（人）
+    en: CBS a_vrouw for the reference year.
+- name: population_under_15
+  title:
+    ja: 15歳未満人口
+    en: Population under 15
+  description:
+    ja: CBS の対象年。1月1日の0〜14歳（人）
+    en: CBS a_00_14 for the reference year.
+- name: population_15_24
+  title:
+    ja: 15〜24歳人口
+    en: Population 15 24
+  description:
+    ja: CBS の対象年。1月1日の15〜24歳（人）
+    en: CBS a_15_24 for the reference year.
+- name: population_25_44
+  title:
+    ja: 25〜44歳人口
+    en: Population 25 44
+  description:
+    ja: CBS の対象年。1月1日の25〜44歳（人）
+    en: CBS a_25_44 for the reference year.
+- name: population_45_64
+  title:
+    ja: 45〜64歳人口
+    en: Population 45 64
+  description:
+    ja: CBS の対象年。1月1日の45〜64歳（人）
+    en: CBS a_45_64 for the reference year.
+- name: population_65_over
+  title:
+    ja: 65歳以上人口
+    en: Population 65 over
+  description:
+    ja: CBS の対象年。1月1日の65歳以上（人）。2026年は65〜79歳と80歳以上の合計
+    en: CBS annual figures. Definitions vary by year.
+- name: households
+  title:
+    ja: 一般世帯数
+    en: Households
+  description:
+    ja: CBS の対象年。1月1日の施設世帯を除いた世帯数（世帯）
+    en: CBS a_hh for the reference year.
+- name: single_person_households
+  title:
+    ja: 単独世帯数
+    en: Single person households
+  description:
+    ja: CBS の対象年。1月1日に1人で暮らす世帯（世帯）
+    en: CBS a_1p_hh for the reference year.
+- name: multiperson_households_without_children
+  title:
+    ja: 子どもがいない複数人世帯数
+    en: Multiperson households without children
+  description:
+    ja: CBS の対象年。1月1日の子どもがいない2人以上の一般世帯（世帯）
+    en: CBS a_hh_z_k for the reference year.
+- name: households_with_children
+  title:
+    ja: 子どもがいる世帯数
+    en: Households with children
+  description:
+    ja: CBS の対象年。1月1日のひとり親を含む子どもがいる一般世帯（世帯）
+    en: CBS a_hh_m_k for the reference year.
+- name: average_household_size
+  title:
+    ja: 平均世帯人員
+    en: Average household size
+  description:
+    ja: CBS の対象年。1月1日の一般世帯に暮らす人口を一般世帯数で割った公表値（人）
+    en: CBS g_hhgro for the reference year.
+- name: live_births
+  title:
+    ja: 出生数
+    en: Live births
+  description:
+    ja: CBS の対象年。1〜12月の出生数（人）。2026年は未公表
+    en: CBS a_geb for the reference year.
+- name: deaths
+  title:
+    ja: 死亡数
+    en: Deaths
+  description:
+    ja: CBS の対象年。1〜12月の死亡数（人）。2026年は未公表
+    en: CBS a_ste for the reference year.
+- name: land_area_ha
+  title:
+    ja: 陸地面積
+    en: Land area ha
+  description:
+    ja: CBS の対象年。当年の陸地面積（ha）。整数に丸めた値
+    en: CBS a_lan_ha for the reference year.
+- name: source_url
+  title:
+    ja: 出典のページ
+    en: Source page
+  description:
+    ja: 当年の CBS の原表と変数説明へのリンク。CBS、year の区割り
+    en: Source page for the reference geography.

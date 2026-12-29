@@ -1,0 +1,365 @@
+{
+  "name": "cbs",
+  "title": {
+    "ja": "オランダ中央統計局（CBS）の地域統計と StatLine",
+    "en": "Statistics Netherlands (CBS) regional and StatLine national statistics"
+  },
+  "description": {
+    "ja": "人口・世帯・家計金融・雇用・物価・住宅などの統計、原表目録、地名と市の対応、地域境界を収録しています。出典は CBS と各原表の提供者です。住宅取引は CBS と Kadaster、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
+    "en": "CBS StatLine statistics, household finances, population, employment, prices, housing and place codes. See series for each source. Dutch boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026."
+  },
+  "topics": {
+    "ja": [
+      "オランダ",
+      "人口",
+      "住宅",
+      "所得",
+      "境界",
+      "世帯",
+      "事業所",
+      "社会保障",
+      "施設までの距離",
+      "StatLine",
+      "雇用",
+      "消費者物価",
+      "電力"
+    ],
+    "en": [
+      "Netherlands",
+      "population",
+      "housing",
+      "income",
+      "boundaries",
+      "households",
+      "businesses",
+      "social security",
+      "access to services",
+      "StatLine",
+      "employment",
+      "consumer prices",
+      "electricity"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "NL"
+  ],
+  "licenses": [
+    {
+      "id": "CC-BY-4.0",
+      "title": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": true
+    }
+  ],
+  "sources": [
+    {
+      "id": "kwb2019",
+      "title": "CBS Kerncijfers wijken en buurten 2019",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2024/18/kerncijfers-wijken-en-buurten-2019"
+    },
+    {
+      "id": "kwb2020",
+      "title": "CBS Kerncijfers wijken en buurten 2020",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2020"
+    },
+    {
+      "id": "kwb2021",
+      "title": "CBS Kerncijfers wijken en buurten 2021",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2021"
+    },
+    {
+      "id": "kwb2022",
+      "title": "CBS Kerncijfers wijken en buurten 2022",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2025/13/kerncijfers-wijken-en-buurten-2022"
+    },
+    {
+      "id": "kwb2023",
+      "title": "CBS Kerncijfers wijken en buurten 2023",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2025/38/kerncijfers-wijken-en-buurten-2023"
+    },
+    {
+      "id": "kwb2024",
+      "title": "CBS Kerncijfers wijken en buurten 2024",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2024"
+    },
+    {
+      "id": "kwb2025",
+      "title": "CBS Kerncijfers wijken en buurten 2025",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2025"
+    },
+    {
+      "id": "kwb2026",
+      "title": "CBS Kerncijfers wijken en buurten 2026",
+      "url": "https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2026"
+    },
+    {
+      "id": "map2024",
+      "title": "Wijk- en Buurtkaart 2024",
+      "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1"
+    },
+    {
+      "id": "map2025",
+      "title": "Wijk- en Buurtkaart 2025",
+      "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1"
+    },
+    {
+      "id": "map2026",
+      "title": "Wijk- en Buurtkaart 2026",
+      "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1"
+    },
+    {
+      "id": "stat83474NED",
+      "title": "CBS StatLine 83474NED 人口動態・国際移動",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83474NED"
+    },
+    {
+      "id": "stat85524NED",
+      "title": "CBS StatLine 85524NED 人口・世帯の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85524NED"
+    },
+    {
+      "id": "stat80590ned",
+      "title": "CBS StatLine 80590ned 労働参加・失業",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80590ned"
+    },
+    {
+      "id": "stat85773NED",
+      "title": "CBS StatLine 85773NED 中古住宅の取引",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85773NED"
+    },
+    {
+      "id": "stat70675ned",
+      "title": "CBS StatLine 70675ned 住宅家賃の上昇率",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70675ned"
+    },
+    {
+      "id": "stat83136NED",
+      "title": "CBS StatLine 83136NED 消費者物価指数",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83136NED"
+    },
+    {
+      "id": "stat84575NED",
+      "title": "CBS StatLine 84575NED 電力需給",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84575NED"
+    },
+    {
+      "id": "statcatalog",
+      "title": "CBS StatLine catalog",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/Datasets"
+    },
+    {
+      "id": "stat70936ned",
+      "title": "CBS StatLine 70936ned 消費者物価指数の前年比",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70936ned"
+    },
+    {
+      "id": "stat82235NED",
+      "title": "CBS StatLine 82235NED 住宅戸数と増減",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82235NED"
+    },
+    {
+      "id": "stat83723NED",
+      "title": "CBS StatLine 83723NED 記録された犯罪",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83723NED"
+    },
+    {
+      "id": "stat82472NED",
+      "title": "CBS StatLine 82472NED 自動車保有台数",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82472NED"
+    },
+    {
+      "id": "stat80509ned",
+      "title": "CBS StatLine 80509ned 公的教育支出と修学助成",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80509ned"
+    },
+    {
+      "id": "stat37852",
+      "title": "CBS StatLine 37852 健康・生活習慣・医療・死因",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/37852"
+    },
+    {
+      "id": "stat71904ned",
+      "title": "CBS StatLine 71904ned 農業の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/71904ned"
+    },
+    {
+      "id": "stat82469NED",
+      "title": "CBS StatLine 82469NED 公共図書館の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82469NED"
+    },
+    {
+      "id": "stat03763",
+      "title": "CBS StatLine 03763 社会保障の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/03763"
+    },
+    {
+      "id": "stat71097ned",
+      "title": "CBS StatLine 71097ned ストライキ",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/71097ned"
+    },
+    {
+      "id": "stat70061ned",
+      "title": "CBS StatLine 70061ned 労働組合員",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70061ned"
+    },
+    {
+      "id": "stat71554ned",
+      "title": "CBS StatLine 71554ned 石炭・石炭製品の生産と貿易",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/71554ned"
+    },
+    {
+      "id": "stat80334ned",
+      "title": "CBS StatLine 80334ned 新築住宅の建築費指数（産出価格）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80334ned"
+    },
+    {
+      "id": "stat80444ned",
+      "title": "CBS StatLine 80444ned 新築住宅の建築費指数（投入価格）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80444ned"
+    },
+    {
+      "id": "stat85981NED",
+      "title": "CBS StatLine 85981NED マクロ経済指標",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85981NED"
+    },
+    {
+      "id": "stat83694NED",
+      "title": "CBS StatLine 83694NED 消費者信頼感・景気判断・購買意欲",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83694NED"
+    },
+    {
+      "id": "stat70763ned",
+      "title": "CBS StatLine 70763ned 公共図書館",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70763ned"
+    },
+    {
+      "id": "stat7425zuiv",
+      "title": "CBS StatLine 7425zuiv © RVO 生乳の受け入れと乳製品生産",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/7425zuiv"
+    },
+    {
+      "id": "stat82905NED",
+      "title": "CBS StatLine 82905NED 世帯規模・構成・世帯内の地位",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82905NED"
+    },
+    {
+      "id": "stat70133ned",
+      "title": "CBS StatLine 70133ned 世帯人員別の一般世帯数",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70133ned"
+    },
+    {
+      "id": "stat86292NED",
+      "title": "CBS StatLine 86292NED 地域別の一般世帯構成",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86292NED"
+    },
+    {
+      "id": "stat86312NED",
+      "title": "CBS StatLine 86312NED 居住地と市の対応（2026年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86312NED"
+    },
+    {
+      "id": "stat83625NED",
+      "title": "CBS StatLine 83625NED 地域別の中古住宅平均取引価格 © Kadaster",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83625NED"
+    },
+    {
+      "id": "stat85496NED",
+      "title": "CBS StatLine 85496NED 人口の主要指標",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85496NED"
+    },
+    {
+      "id": "stat7461bev",
+      "title": "CBS StatLine 7461bev 男女・年齢・婚姻状態別人口",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/7461bev"
+    },
+    {
+      "id": "stat83834NED",
+      "title": "CBS StatLine 83834NED 世帯属性別の資産・負債",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83834NED"
+    },
+    {
+      "id": "stat85162NED",
+      "title": "CBS StatLine 85162NED 持ち家世帯の住宅ローン債務リスク",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85162NED"
+    },
+    {
+      "id": "stat85927NED",
+      "title": "CBS StatLine 85927NED 地域別の家計所得勘定",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85927NED"
+    },
+    {
+      "id": "stat86097NED",
+      "title": "CBS StatLine 86097NED 居住地と市の対応（2025年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86097NED"
+    },
+    {
+      "id": "stat84489NED",
+      "title": "CBS StatLine 84489NED 居住地と市の対応（2019年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84489NED"
+    },
+    {
+      "id": "stat84734NED",
+      "title": "CBS StatLine 84734NED 居住地と市の対応（2020年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84734NED"
+    },
+    {
+      "id": "stat84992NED",
+      "title": "CBS StatLine 84992NED 居住地と市の対応（2021年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84992NED"
+    },
+    {
+      "id": "stat85210NED",
+      "title": "CBS StatLine 85210NED 居住地と市の対応（2022年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85210NED"
+    },
+    {
+      "id": "stat85516NED",
+      "title": "CBS StatLine 85516NED 居住地と市の対応（2023年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85516NED"
+    },
+    {
+      "id": "stat85877NED",
+      "title": "CBS StatLine 85877NED 居住地と市の対応（2024年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85877NED"
+    },
+    {
+      "id": "stat85924NED",
+      "title": "CBS StatLine 85924NED 地域別の国民経済計算",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85924NED"
+    },
+    {
+      "id": "stat86272NED",
+      "title": "CBS StatLine 86272NED 家計の主要指標",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86272NED"
+    }
+  ],
+  "contributors": [
+    {
+      "id": "cbs",
+      "title": "Centraal Bureau voor de Statistiek",
+      "url": "https://www.cbs.nl/",
+      "roles": [
+        "rightsHolder"
+      ]
+    },
+    {
+      "id": "kadaster",
+      "title": "Kadaster",
+      "url": "https://www.kadaster.nl/",
+      "roles": [
+        "rightsHolder"
+      ]
+    }
+  ],
+  "update_frequency": "quarterly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "78f32cbd-fa4b-44b0-b64e-1daaecb3c720",
+  "repository": "https://github.com/queria-io/dataset-cbs",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
