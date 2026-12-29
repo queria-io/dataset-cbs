@@ -5,8 +5,8 @@
     "en": "Statistics Netherlands (CBS) regional and StatLine national statistics"
   },
   "description": {
-    "ja": "人口・世帯・住宅・家計資産などの全国・地域統計、地名と市の対応、統計原表の目録です。2024〜2026年の境界も収録しています。出典は CBS、住宅取引は CBS と Kadaster、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
-    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026. StatLine series cover population, labour, housing, consumer prices and electricity. Includes the StatLine catalog and selected historical series. Also includes place codes, household wealth and local resale prices (CBS and Kadaster)."
+    "ja": "人口・世帯・家計金融・雇用・物価・住宅などの統計、原表目録、地名と市の対応、地域境界を収録しています。出典は CBS と各原表の提供者です。住宅取引は CBS と Kadaster、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
+    "en": "CBS StatLine statistics, household finances, population, employment, prices, housing and place codes. See series for each source. Dutch boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026."
   },
   "topics": {
     "ja": [
@@ -296,6 +296,31 @@
       "url": "https://datasets.cbs.nl/odata/v1/CBS/86097NED"
     },
     {
+      "id": "stat84489NED",
+      "title": "CBS StatLine 84489NED 居住地と市の対応（2019年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84489NED"
+    },
+    {
+      "id": "stat84734NED",
+      "title": "CBS StatLine 84734NED 居住地と市の対応（2020年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84734NED"
+    },
+    {
+      "id": "stat84992NED",
+      "title": "CBS StatLine 84992NED 居住地と市の対応（2021年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84992NED"
+    },
+    {
+      "id": "stat85210NED",
+      "title": "CBS StatLine 85210NED 居住地と市の対応（2022年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85210NED"
+    },
+    {
+      "id": "stat85516NED",
+      "title": "CBS StatLine 85516NED 居住地と市の対応（2023年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85516NED"
+    },
+    {
       "id": "stat85877NED",
       "title": "CBS StatLine 85877NED 居住地と市の対応（2024年）",
       "url": "https://datasets.cbs.nl/odata/v1/CBS/85877NED"
@@ -304,6 +329,11 @@
       "id": "stat85924NED",
       "title": "CBS StatLine 85924NED 地域別の国民経済計算",
       "url": "https://datasets.cbs.nl/odata/v1/CBS/85924NED"
+    },
+    {
+      "id": "stat86272NED",
+      "title": "CBS StatLine 86272NED 家計の主要指標",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86272NED"
     }
   ],
   "contributors": [

@@ -13,4 +13,4 @@ jobs:
     with:
       dataset_name: cbs
       create_dataset: public
-      timeout_minutes: 60
+      timeout_minutes: 150

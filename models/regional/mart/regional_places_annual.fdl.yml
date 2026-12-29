@@ -10,6 +10,11 @@ primary_key:
 - year
 - place_code
 sources:
+- stat84489NED
+- stat84734NED
+- stat84992NED
+- stat85210NED
+- stat85516NED
 - stat85877NED
 - stat86097NED
 - stat86312NED

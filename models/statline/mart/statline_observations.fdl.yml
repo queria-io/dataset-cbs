@@ -4,50 +4,13 @@ title:
   ja: StatLine の全国・地域統計の観測値
   en: StatLine national and regional observations
 description:
-  ja: 指標・期間・人口区分ごとの公表値です。年と月、総数と内訳、異なる基準年の指数は合計しません。
+  ja: 原表の観測値です。分類は categories、単位は measures、出典と対象期間は series を参照してください。予測と実績や総数と内訳を区別します。
   en: StatLine national and regional observations from CBS.
 primary_key:
 - table_id
 - observation_id
 sources:
-- stat83474NED
-- stat85524NED
-- stat80590ned
-- stat85773NED
-- stat70675ned
-- stat83136NED
-- stat84575NED
-- stat70936ned
-- stat82235NED
-- stat83723NED
-- stat82472NED
-- stat80509ned
-- stat37852
-- stat71904ned
-- stat82469NED
-- stat03763
-- stat71097ned
-- stat70061ned
-- stat71554ned
-- stat80334ned
-- stat80444ned
-- stat85981NED
-- stat83694NED
-- stat70763ned
-- stat7425zuiv
-- stat82905NED
-- stat70133ned
-- stat86292NED
-- stat86312NED
-- stat83625NED
-- stat85496NED
-- stat7461bev
-- stat83834NED
-- stat85162NED
-- stat85927NED
-- stat86097NED
-- stat85877NED
-- stat85924NED
+- statcatalog
 columns:
 - name: table_id
   title:
@@ -75,21 +38,21 @@ columns:
     ja: 期間コード
     en: CBS period code
   description:
-    ja: 西暦年、期間の種類、通し番号をつないだCBSの期間識別子です。
+    ja: 原表の期間識別子です。出生世代による分類など期間軸がない表では空欄です。
     en: CBS period code.
 - name: year
   title:
     ja: 統計年
     en: Calendar year
   description:
-    ja: 期間コードの先頭4桁、地名表は対象年です。
+    ja: 期間コード先頭の西暦年です。期間軸がなく対象年が単年ならその年、特定できなければ空欄です。
     en: Calendar year.
 - name: period_type
   title:
     ja: 期間の種類
     en: Period type
   description:
-    ja: JJは年、KWは四半期、MMは月、X0は2011年の再計算月、XXは図書館の集計範囲が異なる年次値です。
+    ja: 期間コードの5〜6文字目。JJは年、MMは月、KWは四半期です。特殊区分は期間名と併せて確認します。
     en: Period type.
 - name: period_name
   title:
@@ -103,7 +66,7 @@ columns:
     ja: 期間の確定状況
     en: Publication status of period
   description:
-    ja: Definitiefは確定、Voorlopigは暫定を示します。
+    ja: Definitiefは確定、Voorlopigは暫定です。未記載の場合は原表の解説を確認します。
     en: Publication status of period.
 - name: sex_code
   title:
@@ -124,14 +87,14 @@ columns:
     ja: 年齢コード
     en: Age group code
   description:
-    ja: 原表の年齢区分。52052は15歳以上75歳未満です。
+    ja: 原表の年齢区分の識別子です。軸名がLeeftijdのときに収録します。
     en: Age group code.
 - name: age_name
   title:
     ja: 年齢区分
     en: Age group
   description:
-    ja: 原表の年齢階級の原表記。上限の年齢を含みません。
+    ja: 原表の年齢区分名です。総数と内訳が同時に掲載されることがあります。
     en: Age group.
 - name: amount
   title:
@@ -152,7 +115,7 @@ columns:
     ja: 文字列の公表値
     en: Text value
   description:
-    ja: 地名表のコード・名称などの原文です。末尾の空白も保持します。
+    ja: 文字列型の観測値です。地域コードや地名、注記などの原文を保持しています。
     en: Original text, including trailing spaces.
 - name: measure_name
   title:

@@ -1,18 +1,41 @@
 """CBS StatLine OData。公開表のバージョン、単位、欠測理由と時間区分を保つ。"""
 import csv
+import hashlib
 import json
 import re
 import time
+from http.client import IncompleteRead, RemoteDisconnected
 from pathlib import Path
-from urllib.error import HTTPError
+from tempfile import TemporaryDirectory
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import build_opener
 from urllib.robotparser import RobotFileParser
+from zipfile import BadZipFile, ZipFile
+
+import duckdb
 
 from pipelines.areas import NoRedirect
+from pipelines.statline_exceptions import COUNT_DIFFERENCES
+from pipelines.statline_zip import BASE, distribution, properties, read_zip
 
 ROOT = "https://datasets.cbs.nl/odata/v1/CBS/"
 TABLES = {
+    "82056NED": "地域・世帯構成別の出生数",
+    "82887NED": "施設等の世帯の年齢・性別人口",
+    "86272NED": "世帯属性別の所得・支出・純資産と格差",
+    "83676NED": "消費支出と費目別構成比",
+    "84476NED": "世帯所得と純資産の格差",
+    "83835NED": "純資産階級別の世帯数と資産",
+    "83934NED": "所得・純資産の十分位境界",
+    "82253NED": "家計の所得評価と経済的困難",
+    "86070NED": "地域・世帯別の居住住宅",
+    "83781NED": "世帯属性別の購買力の変化",
+    "85271NED": "就業状態別の平均所得",
+    "84184NED": "職域老齢年金の受給権",
+    "86128NED": "子どもの貧困と世帯属性",
+    "86130NED": "世帯属性別の貧困の深さ",
+    "84825NED": "所得階級別の家賃上昇率",
     "83474NED": "人口動態・国際移動",
     "85524NED": "人口・世帯の長期統計",
     "80590ned": "労働参加・失業",
@@ -69,12 +92,48 @@ class Client:
                 raise
             self.rules.parse([])
 
+    def request(self, url):
+        if not url.startswith((ROOT, BASE)) or not self.rules.can_fetch("Queria-CBS", url):
+            raise PermissionError(url)
+        for attempt in range(3):
+            time.sleep(max(1.1, self.rules.crawl_delay("Queria-CBS") or 0))
+            try:
+                with self.http.open(url, timeout=180) as response:
+                    return response.read()
+            except HTTPError as error:
+                if error.code not in (500, 502, 503, 504) or attempt == 2:
+                    raise
+            except (IncompleteRead, RemoteDisconnected, ConnectionError, URLError, TimeoutError):
+                if attempt == 2:
+                    raise
+            time.sleep(2 ** (attempt + 1))
+
+    def archive(self, entry):
+        """検証したZIPだけをキャッシュする。通信失敗時は前回分を残す。"""
+        url = distribution(entry)
+        table = entry["Identifier"]
+        path = DATA / "bulk" / (table + ".zip")
+        path.parent.mkdir(exist_ok=True, parents=True)
+        if path.exists():
+            try:
+                with ZipFile(path) as archive:
+                    if same_release(properties(archive, table), entry) and archive.testzip() is None:
+                        return path
+            except BadZipFile:
+                pass
+        print(f"StatLine {table}: {entry['ObservationCount']} rows", flush=True)
+        temp = path.with_suffix(".part")
+        temp.write_bytes(self.request(url))
+        with ZipFile(temp) as archive:
+            if not same_release(properties(archive, table), entry) or archive.testzip() is not None:
+                raise ValueError(f"{table}: 配布ZIPと目録の不一致")
+        temp.replace(path)
+        return path
+
     def get(self, url):
         if not url.startswith(ROOT) or not self.rules.can_fetch("Queria-CBS", url):
             raise PermissionError(url)
-        time.sleep(max(1.1, self.rules.crawl_delay("Queria-CBS") or 0))
-        with self.http.open(url, timeout=180) as response:
-            return json.load(response)
+        return json.loads(self.request(url))
 
     def rows(self, path):
         url = ROOT + path
@@ -129,8 +188,13 @@ class Client:
 
 
 def same_release(info, entry):
-    keys = ("Identifier", "Version", "ObservationCount", "Modified", "ObservationsModified", "Status")
-    return all(info[k] == entry[k] for k in keys)
+    keys = ("Identifier", "Version", "Modified", "ObservationsModified", "Status")
+    if not all(info[k] == entry[k] for k in keys):
+        return False
+    expected, actual = entry["ObservationCount"], info["ObservationCount"]
+    return expected == actual or (
+        info["Identifier"], info["Version"], expected, actual
+    ) in COUNT_DIFFERENCES
 
 
 def write_catalog(entries):
@@ -176,29 +240,28 @@ def categories(row, labels):
     return [(dim, row[dim], codes[row[dim]]) for dim, codes in labels.items()]
 
 
-def export(snapshots):
-    with (DATA / "series.csv").open("w", newline="") as s, \
-         (DATA / "measures.csv").open("w", newline="") as m, \
-         (DATA / "observations.csv").open("w", newline="") as o, \
-         (DATA / "categories.csv").open("w", newline="") as c:
+def export(snapshots, directory=DATA):
+    with (directory / "series.csv").open("w", newline="") as s, \
+         (directory / "measures.csv").open("w", newline="") as m, \
+         (directory / "observations.csv").open("w", newline="") as o, \
+         (directory / "categories.csv").open("w", newline="") as c:
         dimensions = csv.writer(c)
         dimensions.writerow("table_id observation_id dimension_code category_code category_name".split())
         series, measures, observations = (csv.writer(f) for f in (s, m, o))
-        series.writerow("table_id topic title coverage version observation_count source_url".split())
+        series.writerow("table_id topic title coverage version observation_count source_url attribution license_url".split())
         measures.writerow("table_id measure_code measure_name unit decimals definition".split())
         observations.writerow("table_id observation_id measure_code period_code period_name period_status sex_code sex_name age_code age_name amount value_attribute text_value".split())
         for snapshot in snapshots:
             info = snapshot["Properties"]
             table = info["Identifier"]
-            series.writerow([table, TABLES[table], info["Title"], info["TemporalCoverage"],
-                             info["Version"], info["ObservationCount"], ROOT + table])
+            series.writerow([table, TABLES.get(table) or topic(info["Title"]), info["Title"], info["TemporalCoverage"],
+                             info["Version"], info["ObservationCount"], ROOT + table,
+                             info["Source"], info["License"]])
             groups = {g["Id"]: g for g in snapshot.get("MeasureGroups", [])}
             for item in snapshot["MeasureCodes"]:
                 measures.writerow([table, item["Identifier"], measure_title(item, groups),
                                    (item["Unit"] or "").strip(), item["Decimals"], item["Description"]])
             periods = {p["Identifier"]: p for p in snapshot.get("PeriodenCodes", [])}
-            if not periods and (not info["TemporalCoverage"].isdigit() or len(info["TemporalCoverage"]) != 4):
-                raise ValueError(f"{table}: 対象年を特定できません")
             labels = classifications(snapshot)
             for row in snapshot["Observations"]:
                 for dim, code, title in categories(row, labels):
@@ -212,12 +275,82 @@ def export(snapshots):
                                        row["Value"], row["ValueAttribute"], row.get("StringValue")])
 
 
+def topic(title):
+    if "Caribisch" in title:
+        return "カリブ・オランダ"
+    if "prognose" in title.casefold():
+        return "将来推計"
+    for pattern, label in TOPICS:
+        if re.search(pattern, title, re.I):
+            return label
+    return "その他の統計"
+
+
+TOPICS = [
+    ("huishoud|bevolk|gebor|geboort|huwelijk|overleden|sterfte|migratie|levensverwach|vruchtbaar|demograf|echtschei", "人口・世帯"),
+    ("inkomen|financ|pensioen|hypoth|rente|krediet|schuld|vermogen|banken|loon|armoede|koopkracht|besteding|belasting|spaar|verzeker", "所得・金融"),
+    ("woning|huur|vastgoed|bouwkosten", "住宅・建設"),
+    ("arbeid|werkloos|beroep|werkgelegen|uitkering|werkne", "労働・社会保障"),
+    ("onderwijs|scholen|leerlingen|student", "教育"),
+    ("gezond|zieken|zorg|doodsoor", "医療・健康"),
+    ("prijs|handel|economie|bedrijven|omzet|rekeningen|productie", "物価・産業・経済"),
+    ("energie|elektric|aardgas|milieu|emissie", "エネルギー・環境"),
+    ("landbouw|veehouder|dierlijke|tuinbouw", "農業"),
+    ("vervoer|verkeer|voertuig|luchtvaart", "交通"),
+    ("gemeent|regio|woonplaatsen|provincie", "地域"),
+]
+
+PARTS = ("series", "measures", "observations", "categories")
+
+
+def selection():
+    # 取得順を固定する。改定で10万行を超えても収録を継続する。
+    ids = Path(__file__).with_name("statline_ids.txt").read_text().splitlines()
+    if len(ids) != len(set(ids)):
+        raise ValueError("原表IDの重複")
+    return list(dict.fromkeys([*ids, *TABLES]))
+
+
+def prepare(db, table, path, folder, revision):
+    """原表単位のParquetに変換し、完了記録は全ファイル検証後に置く。"""
+    outputs = [folder / f"{part}.parquet" for part in PARTS]
+    stamp = folder / "complete"
+    key = hashlib.sha256(revision + path.read_bytes()).hexdigest()
+    if stamp.exists() and stamp.read_text() == key and all(f.is_file() for f in outputs):
+        return
+    snapshot = read_zip(path, table)
+    folder.mkdir(exist_ok=True, parents=True)
+    with TemporaryDirectory(dir=folder) as tmp:
+        temp = Path(tmp)
+        export([snapshot], temp)
+        for part in PARTS:
+            source = temp / (part + ".csv")
+            dest = temp / (part + ".parquet")
+            query = """select * from read_csv(?, header=true, all_varchar=true,
+                       delim=',', quote='"', escape='"', sample_size=-1)"""
+            db.execute(f"copy ({query}) to '{dest}' (format parquet, compression zstd)", [str(source)])
+        stamp.unlink(missing_ok=True)
+        for dest in outputs:
+            (temp / dest.name).replace(dest)
+        stamp.write_text(key)
+
+
 def fetch():
     DATA.mkdir(parents=True, exist_ok=True)
     client = Client()
     catalog = write_catalog(client.rows("Datasets"))
-    # メモリに全原表を同時に載せず、1表ずつ変換する。
-    export(client.snapshot(table, catalog[table]) for table in TABLES)
+    ids = selection()
+    revision = converter_revision()
+    with duckdb.connect(config={"threads": 1}) as db:
+        for table in ids:
+            path = client.archive(catalog[table])
+            prepare(db, table, path, DATA / "parts" / table, revision)
+    # 明示したIDだけを公開対象にする。以前のキャッシュを混ぜない。
+    (DATA / "selected.csv").write_text("table_id\n" + "\n".join(ids) + "\n")
+
+
+def converter_revision():
+    return Path(__file__).read_bytes() + Path(__file__).with_name("statline_zip.py").read_bytes()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,99 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statline.household_finances_annual
+title:
+  ja: 世帯属性別の所得・支出・純資産と格差
+  en: Annual household finances and inequality
+description:
+  ja: 所得のある一般世帯の年次統計です。金額はユーロに換算しています。総数と世帯構成、年齢、所得源などの区分には重複があります。
+  en: CBS 86272NED. Private households with income. Groups overlap. Amounts are in
+    euros.
+primary_key:
+- year
+- household_code
+sources:
+- stat86272NED
+columns:
+- name: year
+  title:
+    ja: 統計年
+    en: Reference year
+  description:
+    ja: CBSの統計の対象年です。世帯属性は1月1日時点です。
+    en: Reference year.
+- name: household_code
+  title:
+    ja: 世帯属性コード
+    en: Household group code
+  description:
+    ja: CBSの世帯区分です。1050010は所得のある一般世帯全体です。
+    en: Household group code.
+- name: household_group
+  title:
+    ja: 世帯属性
+    en: Household group
+  description:
+    ja: 世帯構成や主な所得源などの区分のオランダ語名です。
+    en: Household group.
+- name: period_status
+  title:
+    ja: 公表状況
+    en: Period status
+  description:
+    ja: Definitiefは確定、Voorlopigは暫定を示します。
+    en: Period status.
+- name: households_thousands
+  title:
+    ja: 所得のある一般世帯数
+    en: Private households with income in thousands
+  description:
+    ja: 統計対象となる一般世帯数です。単位は千世帯です。
+    en: Private households with income in thousands.
+- name: mean_disposable_income_eur
+  title:
+    ja: 平均可処分所得
+    en: Mean disposable income in euros
+  description:
+    ja: 税金や社会保険料などを控除した世帯の年間所得の平均（ユーロ）です。
+    en: Mean disposable income in euros.
+- name: mean_equivalised_income_eur
+  title:
+    ja: 平均等価可処分所得
+    en: Mean equivalised disposable income in euros
+  description:
+    ja: 世帯の大きさと構成の違いをCBSの方法で調整した可処分所得の平均（ユーロ）です。
+    en: Mean equivalised disposable income in euros.
+- name: mean_spending_eur
+  title:
+    ja: 平均支出額
+    en: Mean expenditure in euros
+  description:
+    ja: 1世帯あたりの年間支出の平均（ユーロ）です。原表に値がない年は空欄です。
+    en: Mean expenditure in euros.
+- name: median_net_wealth_eur
+  title:
+    ja: 純資産中央値
+    en: Median net wealth in euros
+  description:
+    ja: 世帯の資産から負債を差し引いた金額の中央値（ユーロ）です。
+    en: Median net wealth in euros.
+- name: poverty_pct
+  title:
+    ja: 貧困世帯割合
+    en: Household poverty percentage
+  description:
+    ja: 各区分のうちオランダの貧困基準を満たす世帯の割合（％）です。
+    en: Household poverty percentage.
+- name: income_gini
+  title:
+    ja: 所得のジニ係数
+    en: Income Gini coefficient
+  description:
+    ja: 世帯間の所得分布の偏りを示すCBSの係数です。
+    en: Income Gini coefficient.
+- name: wealth_gini
+  title:
+    ja: 純資産のジニ係数
+    en: Wealth Gini coefficient
+  description:
+    ja: 世帯間の純資産分布の偏りを示すCBSの係数です。
+    en: Wealth Gini coefficient.

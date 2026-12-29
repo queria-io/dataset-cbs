@@ -13,5 +13,5 @@ where population <> population_under_15 + population_15_64 + population_65_over
    or single_household_pct not between 0 and 100
 union all
 select area_code from profiles m
-where area_level = 'gemeente' and year between 2024 and 2026
+where area_level = 'gemeente' and year between 2019 and 2026
   and not exists (select 1 from places p where p.year = m.year and p.municipality_code = m.area_code)
