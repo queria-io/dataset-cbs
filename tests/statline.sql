@@ -6,8 +6,8 @@ where observation_count <> (select count(*) from obs o where o.table_id = s.tabl
    or observation_count is null or observation_count = 0
 union all
 select table_id from obs
-where measure_name is null or observation_id is null or period_code is null
-   or amount is null and value_attribute = 'None'
+where measure_name is null or observation_id is null or year is null
+   or (amount is null and text_value is null and value_attribute = 'None')
    or table_id not in (select table_id from series)
 union all
 select table_id from obs group by table_id, observation_id having count(*) > 1

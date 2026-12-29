@@ -1,11 +1,11 @@
 $schema: https://fdl.queria.io/schemas/table/v1.json
 table: statline.observations
 title:
-  ja: StatLine の全国統計の観測値
-  en: StatLine national observations
+  ja: StatLine の全国・地域統計の観測値
+  en: StatLine national and regional observations
 description:
   ja: 指標・期間・人口区分ごとの公表値です。年と月、総数と内訳、異なる基準年の指数は合計しません。
-  en: StatLine national observations from CBS.
+  en: StatLine national and regional observations from CBS.
 primary_key:
 - table_id
 - observation_id
@@ -35,6 +35,19 @@ sources:
 - stat83694NED
 - stat70763ned
 - stat7425zuiv
+- stat82905NED
+- stat70133ned
+- stat86292NED
+- stat86312NED
+- stat83625NED
+- stat85496NED
+- stat7461bev
+- stat83834NED
+- stat85162NED
+- stat85927NED
+- stat86097NED
+- stat85877NED
+- stat85924NED
 columns:
 - name: table_id
   title:
@@ -69,7 +82,7 @@ columns:
     ja: 統計年
     en: Calendar year
   description:
-    ja: 期間コードの先頭4桁で示される西暦年です。
+    ja: 期間コードの先頭4桁、地名表は対象年です。
     en: Calendar year.
 - name: period_type
   title:
@@ -97,28 +110,28 @@ columns:
     ja: 性別コード
     en: Sex code
   description:
-    ja: 労働統計の性別区分。T001038は総数で、区分のない表は空欄です。
+    ja: 原表の性別区分。T001038は総数で、区分のない表は空欄です。
     en: Sex code.
 - name: sex_name
   title:
     ja: 性別区分
     en: Sex category
   description:
-    ja: 労働統計の性別区分の原表記。総数を含みます。
+    ja: 原表の性別区分の原表記。総数を含みます。
     en: Sex category.
 - name: age_code
   title:
     ja: 年齢コード
     en: Age group code
   description:
-    ja: 労働統計の年齢区分。52052は15歳以上75歳未満です。
+    ja: 原表の年齢区分。52052は15歳以上75歳未満です。
     en: Age group code.
 - name: age_name
   title:
     ja: 年齢区分
     en: Age group
   description:
-    ja: 労働統計の年齢階級の原表記。上限の年齢を含みません。
+    ja: 原表の年齢階級の原表記。上限の年齢を含みません。
     en: Age group.
 - name: amount
   title:
@@ -134,6 +147,13 @@ columns:
   description:
     ja: Noneは注記なし、Impossibleは非該当。原表の記号を保持します。
     en: Source value attribute.
+- name: text_value
+  title:
+    ja: 文字列の公表値
+    en: Text value
+  description:
+    ja: 地名表のコード・名称などの原文です。末尾の空白も保持します。
+    en: Original text, including trailing spaces.
 - name: measure_name
   title:
     ja: 指標名

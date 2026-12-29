@@ -1,0 +1,148 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: regional.demographics_annual
+title:
+  ja: 全国・市の人口構成と世帯・住宅取引
+  en: Population structure, households and housing transactions
+description:
+  ja: 1行は1年の全国または市です。人口・世帯は1月1日、住宅取引は同じ暦年の平均です。国をまたぐ比較では基準日と世帯の定義を確認してください。
+  en: Population structure, households and housing transactions from CBS.
+primary_key:
+- year
+- area_code
+sources:
+- kwb2019
+- kwb2020
+- kwb2021
+- kwb2022
+- kwb2023
+- kwb2024
+- kwb2025
+- kwb2026
+- stat83625NED
+columns:
+- name: country_code
+  title:
+    ja: 国コード
+    en: Country code
+  description:
+    ja: オランダを示すISOの2文字コードNLです。
+    en: Country code.
+- name: year
+  title:
+    ja: 統計年
+    en: Reference year
+  description:
+    ja: CBS の統計の対象年（西暦年）。地域コードはこの年の区割りに対応
+    en: Reference year for the reference geography.
+- name: area_level
+  title:
+    ja: 地域の種類
+    en: Area level
+  description:
+    ja: land は全国、gemeente は市、wijk は地区、buurt は近隣。CBS、year の区割り
+    en: Area level for the reference geography.
+- name: area_code
+  title:
+    ja: 地域コード
+    en: Area code
+  description:
+    ja: 全国 NL00、市 GM、地区 WK、近隣 BU から始まる文字列。CBS、year の区割り
+    en: Area code for the reference geography.
+- name: area_name
+  title:
+    ja: 地域名
+    en: Area name
+  description:
+    ja: 当年のオランダ語表記。CBS、year の区割り
+    en: Area name for the reference geography.
+- name: population
+  title:
+    ja: 人口
+    en: Population
+  description:
+    ja: CBS の対象年。1月1日の登録人口（人）
+    en: CBS a_inw for the reference year.
+- name: population_under_15
+  title:
+    ja: 15歳未満人口
+    en: Population under 15
+  description:
+    ja: CBS の対象年。1月1日の0〜14歳（人）
+    en: CBS a_00_14 for the reference year.
+- name: population_15_64
+  title:
+    ja: 15〜64歳人口
+    en: Population aged 15 to 64
+  description:
+    ja: 1月1日時点で15〜64歳の人数。地域統計の3区分の合計です。
+    en: Population aged 15 to 64.
+- name: population_65_over
+  title:
+    ja: 65歳以上人口
+    en: Population 65 over
+  description:
+    ja: CBS の対象年。1月1日の65歳以上（人）。2026年は65〜79歳と80歳以上の合計
+    en: CBS annual figures. Definitions vary by year.
+- name: households
+  title:
+    ja: 一般世帯数
+    en: Households
+  description:
+    ja: CBS の対象年。1月1日の施設世帯を除いた世帯数（世帯）
+    en: CBS a_hh for the reference year.
+- name: single_person_households
+  title:
+    ja: 単独世帯数
+    en: Single person households
+  description:
+    ja: CBS の対象年。1月1日に1人で暮らす世帯（世帯）
+    en: CBS a_1p_hh for the reference year.
+- name: average_household_size
+  title:
+    ja: 平均世帯人員
+    en: Average household size
+  description:
+    ja: CBS の対象年。1月1日の一般世帯に暮らす人口を一般世帯数で割った公表値（人）
+    en: CBS g_hhgro for the reference year.
+- name: under_15_pct
+  title:
+    ja: 年少人口割合
+    en: Share under 15
+  description:
+    ja: 1月1日の総人口に占める15歳未満の割合（％）です。
+    en: Share under 15.
+- name: age_15_64_pct
+  title:
+    ja: 生産年齢人口割合
+    en: Share aged 15 to 64
+  description:
+    ja: 1月1日の総人口に占める15〜64歳の割合（％）です。
+    en: Share aged 15 to 64.
+- name: age_65_over_pct
+  title:
+    ja: 高齢化率
+    en: Share aged 65 or older
+  description:
+    ja: 1月1日の総人口に占める65歳以上の割合（％）です。
+    en: Share aged 65 or older.
+- name: single_household_pct
+  title:
+    ja: 単独世帯割合
+    en: Single-person household share
+  description:
+    ja: 一般世帯に占める1人世帯の割合（％）です。
+    en: Single-person household share.
+- name: people_per_land_km2
+  title:
+    ja: 陸地人口密度
+    en: Residents per square kilometre of land
+  description:
+    ja: 1月1日の人口を陸地面積で割った値（人／平方キロメートル）です。
+    en: Residents per square kilometre of land.
+- name: resale_price_eur
+  title:
+    ja: 中古住宅の平均取引価格
+    en: Mean resale price in euros
+  description:
+    ja: 暦年中に個人が購入した既存住宅の取引価格の平均（ユーロ）です。公表前は空欄です。
+    en: Mean resale price in euros.

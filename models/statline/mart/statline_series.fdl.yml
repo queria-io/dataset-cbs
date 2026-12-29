@@ -34,6 +34,19 @@ sources:
 - stat83694NED
 - stat70763ned
 - stat7425zuiv
+- stat82905NED
+- stat70133ned
+- stat86292NED
+- stat86312NED
+- stat83625NED
+- stat85496NED
+- stat7461bev
+- stat83834NED
+- stat85162NED
+- stat85927NED
+- stat86097NED
+- stat85877NED
+- stat85924NED
 columns:
 - name: table_id
   title:

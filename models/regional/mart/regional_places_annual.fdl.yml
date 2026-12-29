@@ -1,0 +1,86 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: regional.places_annual
+title:
+  ja: 居住地と市・州の対応
+  en: Places and administrative areas
+description:
+  ja: 各年1月1日の住所・建物登録簿の居住地ごとに1行です。市の境界には同じ年の市コードで結合します。住所の座標は含みません。
+  en: Places and administrative areas from CBS.
+primary_key:
+- year
+- place_code
+sources:
+- stat85877NED
+- stat86097NED
+- stat86312NED
+columns:
+- name: year
+  title:
+    ja: 統計年
+    en: Reference year
+  description:
+    ja: CBS の統計の対象年（西暦年）。地域コードはこの年の区割りに対応
+    en: Reference year for the reference geography.
+- name: place_code
+  title:
+    ja: 居住地コード
+    en: Place code
+  description:
+    ja: BAGの居住地の識別子で、WPから始まります。
+    en: Place code.
+- name: place_name
+  title:
+    ja: 居住地名
+    en: Place name
+  description:
+    ja: BAGの居住地名です。同名の場合は市や州と合わせて確認します。
+    en: Place name.
+- name: municipality_code
+  title:
+    ja: 市コード
+    en: Municipality code
+  description:
+    ja: 地域が属する市の GM コード。全国は対象外。CBS、year の区割り
+    en: Municipality code for the reference geography.
+- name: municipality_name
+  title:
+    ja: 市名
+    en: Municipality name
+  description:
+    ja: 所属する市の名称。全国は対象外。CBS、year の区割り
+    en: Municipality name for the reference geography.
+- name: province_code
+  title:
+    ja: 州コード
+    en: Province code
+  description:
+    ja: 居住地が属する州の識別子で、PVから始まります。
+    en: Province code.
+- name: province_name
+  title:
+    ja: 州名
+    en: Province name
+  description:
+    ja: 居住地が属する州のオランダ語名です。
+    en: Province name.
+- name: region_code
+  title:
+    ja: 地方コード
+    en: Region code
+  description:
+    ja: 州をまとめた地方の識別子で、LDから始まります。
+    en: Region code.
+- name: region_name
+  title:
+    ja: 地方名
+    en: Region name
+  description:
+    ja: 州をまとめた地方のオランダ語名です。
+    en: Region name.
+- name: table_id
+  title:
+    ja: 原表ID
+    en: Source table ID
+  description:
+    ja: 統計表を識別するCBSの文字列。大文字と小文字を区別します。
+    en: Source table ID.

@@ -38,6 +38,19 @@ TABLES = {
     "83694NED": "消費者信頼感・景気判断・購買意欲",
     "70763ned": "公共図書館",
     "7425zuiv": "生乳の受け入れと乳製品生産",
+    "82905NED": "世帯規模・構成・世帯内の地位",
+    "70133ned": "世帯人員別の一般世帯数",
+    "86292NED": "地域別の一般世帯構成",
+    "86312NED": "居住地と市の対応（2026年）",
+    "83625NED": "地域別の中古住宅平均取引価格",
+    "85496NED": "人口の主要指標",
+    "7461bev": "男女・年齢・婚姻状態別人口",
+    "83834NED": "世帯属性別の資産・負債",
+    "85162NED": "持ち家世帯の住宅ローン債務リスク",
+    "85927NED": "地域別の家計所得勘定",
+    "86097NED": "居住地と市の対応（2025年）",
+    "85877NED": "居住地と市の対応（2024年）",
+    "85924NED": "地域別の国民経済計算",
 }
 DATA = Path("data/statline")
 
@@ -103,9 +116,7 @@ class Client:
         if entry and not same_release(info, entry):
             raise ValueError(f"{table}: 目録と原表の更新時点が違います")
         names = {item["name"] for item in self.rows(table)}
-        allowed = {"MeasureCodes", "PeriodenCodes", "GeslachtCodes", "LeeftijdCodes"}
-        if any(n.endswith("Codes") and n not in allowed for n in names):
-            raise ValueError(f"{table}: 未対応の集計軸")
+        allowed = {n for n in names if n.endswith("Codes") and re.fullmatch(r"[A-Za-z0-9_]+", n)}
         result = {"Properties": info}
         for name in sorted(names & (allowed | {"MeasureGroups", "Observations"})):
             result[name] = list(self.rows(f"{table}/{name}"))
@@ -151,14 +162,31 @@ def measure_title(item, groups):
     return " / ".join(reversed(titles))
 
 
+def classifications(snapshot):
+    """期間以外の分類軸ごとに、空白や先頭ゼロを含むコードを保持する。"""
+    return {name.removesuffix("Codes"): {item["Identifier"]: item["Title"] for item in codes}
+            for name, codes in snapshot.items()
+            if name.endswith("Codes") and name not in ("MeasureCodes", "PeriodenCodes")}
+
+
+def categories(row, labels):
+    fields = {"Id", "Measure", "Perioden", "Value", "StringValue", "ValueAttribute"}
+    if row.keys() - fields != labels.keys():
+        raise ValueError(f"集計軸とコード表が一致しません: {(row.keys() - fields) ^ labels.keys()}")
+    return [(dim, row[dim], codes[row[dim]]) for dim, codes in labels.items()]
+
+
 def export(snapshots):
     with (DATA / "series.csv").open("w", newline="") as s, \
          (DATA / "measures.csv").open("w", newline="") as m, \
-         (DATA / "observations.csv").open("w", newline="") as o:
+         (DATA / "observations.csv").open("w", newline="") as o, \
+         (DATA / "categories.csv").open("w", newline="") as c:
+        dimensions = csv.writer(c)
+        dimensions.writerow("table_id observation_id dimension_code category_code category_name".split())
         series, measures, observations = (csv.writer(f) for f in (s, m, o))
         series.writerow("table_id topic title coverage version observation_count source_url".split())
         measures.writerow("table_id measure_code measure_name unit decimals definition".split())
-        observations.writerow("table_id observation_id measure_code period_code period_name period_status sex_code sex_name age_code age_name amount value_attribute".split())
+        observations.writerow("table_id observation_id measure_code period_code period_name period_status sex_code sex_name age_code age_name amount value_attribute text_value".split())
         for snapshot in snapshots:
             info = snapshot["Properties"]
             table = info["Identifier"]
@@ -167,21 +195,21 @@ def export(snapshots):
             groups = {g["Id"]: g for g in snapshot.get("MeasureGroups", [])}
             for item in snapshot["MeasureCodes"]:
                 measures.writerow([table, item["Identifier"], measure_title(item, groups),
-                                   item["Unit"].strip(), item["Decimals"], item["Description"]])
-            periods = {p["Identifier"]: p for p in snapshot["PeriodenCodes"]}
-            labels = {dim: {r["Identifier"]: r["Title"] for r in snapshot.get(dim + "Codes", [])}
-                      for dim in ("Geslacht", "Leeftijd")}
+                                   (item["Unit"] or "").strip(), item["Decimals"], item["Description"]])
+            periods = {p["Identifier"]: p for p in snapshot.get("PeriodenCodes", [])}
+            if not periods and (not info["TemporalCoverage"].isdigit() or len(info["TemporalCoverage"]) != 4):
+                raise ValueError(f"{table}: 対象年を特定できません")
+            labels = classifications(snapshot)
             for row in snapshot["Observations"]:
-                if row.get("StringValue") is not None:
-                    raise ValueError(f"{table}: 数値以外の観測値")
-                period = periods[row["Perioden"]]
-                categories = []
-                for dim, codes in labels.items():
-                    code = row.get(dim)
-                    categories.extend([code, codes[code] if codes else None])
-                observations.writerow([table, row["Id"], row["Measure"], row["Perioden"],
-                                       period["Title"], period["Status"], *categories,
-                                       row["Value"], row["ValueAttribute"]])
+                for dim, code, title in categories(row, labels):
+                    dimensions.writerow([table, row["Id"], dim, code, title])
+                period = periods[row["Perioden"]] if periods else {}
+                sex, age = row.get("Geslacht"), row.get("Leeftijd")
+                observations.writerow([table, row["Id"], row["Measure"], row.get("Perioden"),
+                                       period.get("Title"), period.get("Status"),
+                                       sex, labels.get("Geslacht", {}).get(sex),
+                                       age, labels.get("Leeftijd", {}).get(age),
+                                       row["Value"], row["ValueAttribute"], row.get("StringValue")])
 
 
 def fetch():

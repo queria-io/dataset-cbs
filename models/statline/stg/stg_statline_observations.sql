@@ -1,6 +1,7 @@
 select
-    table_id, observation_id::bigint as observation_id, measure_code,
-    period_code, left(period_code, 4)::integer as year,
+    o.table_id, observation_id::bigint as observation_id, measure_code,
+    period_code, coalesce(left(period_code, 4), s.coverage)::integer as year,
     substr(period_code, 5, 2) as period_type, period_name, period_status,
-    sex_code, sex_name, age_code, age_name, amount::double as amount, value_attribute
-from {{ ref('raw_statline_observations') }}
+    sex_code, sex_name, age_code, age_name, amount::double as amount, value_attribute, text_value
+from {{ ref('raw_statline_observations') }} o
+join {{ ref('raw_statline_series') }} s using (table_id)

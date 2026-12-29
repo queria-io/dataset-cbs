@@ -79,3 +79,25 @@ class CatalogTests(unittest.TestCase):
             client.get.assert_not_called()
             with self.assertRaisesRegex(RuntimeError, "cache miss"):
                 client.snapshot("03763", {**info, "Version": "2"})
+
+
+class ClassificationTests(unittest.TestCase):
+    def test_distinct_axes_preserve_codes(self):
+        from pipelines.statline import categories, classifications
+        labels = classifications({
+            "AreaCodes": [{"Identifier": "001", "Title": "North"}],
+            "GroupCodes": [{"Identifier": "001", "Title": "All"}],
+            "PeriodenCodes": [], "MeasureCodes": [],
+        })
+        self.assertEqual(categories({"Area": "001", "Group": "001", "Id": 0}, labels),
+                         [("Area", "001", "North"), ("Group", "001", "All")])
+
+    def test_unknown_dimension_not_dropped(self):
+        from pipelines.statline import categories
+        with self.assertRaises(ValueError):
+            categories({"Unexpected": "00"}, {})
+
+    def test_unmapped_code(self):
+        from pipelines.statline import categories
+        with self.assertRaises(KeyError):
+            categories({"Area": "001"}, {"Area": {"002": "South"}})

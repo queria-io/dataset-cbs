@@ -1,12 +1,12 @@
 {
   "name": "cbs",
   "title": {
-    "ja": "オランダ中央統計局（CBS）の地域統計と StatLine 全国統計",
+    "ja": "オランダ中央統計局（CBS）の地域統計と StatLine",
     "en": "Statistics Netherlands (CBS) regional and StatLine national statistics"
   },
   "description": {
-    "ja": "StatLine の原表目録、人口・労働・住宅・医療・物価・農業などの全国統計と、2019年以降の市・地区・近隣の統計です。2024〜2026年は境界も収録しています。出典は CBS、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
-    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026. StatLine series cover population, labour, housing, consumer prices and electricity. Includes the StatLine catalog and selected historical series."
+    "ja": "人口・世帯・住宅・家計資産などの全国・地域統計、地名と市の対応、統計原表の目録です。2024〜2026年の境界も収録しています。出典は CBS、住宅取引は CBS と Kadaster、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
+    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026. StatLine series cover population, labour, housing, consumer prices and electricity. Includes the StatLine catalog and selected historical series. Also includes place codes, household wealth and local resale prices (CBS and Kadaster)."
   },
   "topics": {
     "ja": [
@@ -239,6 +239,71 @@
       "id": "stat7425zuiv",
       "title": "CBS StatLine 7425zuiv © RVO 生乳の受け入れと乳製品生産",
       "url": "https://datasets.cbs.nl/odata/v1/CBS/7425zuiv"
+    },
+    {
+      "id": "stat82905NED",
+      "title": "CBS StatLine 82905NED 世帯規模・構成・世帯内の地位",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/82905NED"
+    },
+    {
+      "id": "stat70133ned",
+      "title": "CBS StatLine 70133ned 世帯人員別の一般世帯数",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70133ned"
+    },
+    {
+      "id": "stat86292NED",
+      "title": "CBS StatLine 86292NED 地域別の一般世帯構成",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86292NED"
+    },
+    {
+      "id": "stat86312NED",
+      "title": "CBS StatLine 86312NED 居住地と市の対応（2026年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86312NED"
+    },
+    {
+      "id": "stat83625NED",
+      "title": "CBS StatLine 83625NED 地域別の中古住宅平均取引価格 © Kadaster",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83625NED"
+    },
+    {
+      "id": "stat85496NED",
+      "title": "CBS StatLine 85496NED 人口の主要指標",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85496NED"
+    },
+    {
+      "id": "stat7461bev",
+      "title": "CBS StatLine 7461bev 男女・年齢・婚姻状態別人口",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/7461bev"
+    },
+    {
+      "id": "stat83834NED",
+      "title": "CBS StatLine 83834NED 世帯属性別の資産・負債",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83834NED"
+    },
+    {
+      "id": "stat85162NED",
+      "title": "CBS StatLine 85162NED 持ち家世帯の住宅ローン債務リスク",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85162NED"
+    },
+    {
+      "id": "stat85927NED",
+      "title": "CBS StatLine 85927NED 地域別の家計所得勘定",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85927NED"
+    },
+    {
+      "id": "stat86097NED",
+      "title": "CBS StatLine 86097NED 居住地と市の対応（2025年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/86097NED"
+    },
+    {
+      "id": "stat85877NED",
+      "title": "CBS StatLine 85877NED 居住地と市の対応（2024年）",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85877NED"
+    },
+    {
+      "id": "stat85924NED",
+      "title": "CBS StatLine 85924NED 地域別の国民経済計算",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85924NED"
     }
   ],
   "contributors": [

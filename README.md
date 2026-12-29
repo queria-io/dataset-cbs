@@ -1,6 +1,50 @@
-# オランダ中央統計局（CBS）の地域統計と StatLine 全国統計
+# オランダ中央統計局（CBS）の地域統計と StatLine
 
-## StatLine で全国の推移を調べる
+## 人口・世帯と住宅価格を比較する
+
+`cbs.regional.demographics_annual` は全国と各市の年次表です。15歳未満、15〜64歳、65歳以上の人数と割合、単独世帯割合、陸地の人口密度、中古住宅の平均取引価格を同じ行で比較できます。
+
+```sql
+SELECT year, area_name, population, households, round(age_65_over_pct, 1) AS age_65_pct,
+       round(single_household_pct, 1) AS single_pct, resale_price_eur
+FROM cbs.regional.demographics_annual
+WHERE area_code IN ('GM0363', 'GM0599') AND year = 2025
+ORDER BY area_name;
+```
+
+- 人口・一般世帯は1月1日現在です。日本の国勢調査は10月1日現在です。年齢不詳を除くか、施設入所者を世帯に含めるか、面積に水域を含めるかを比較前にそろえてください。
+- 年齢割合の分母は総人口、単独世帯割合の分母は一般世帯数です。一般世帯の平均人員は CBS の公表値です。住宅価格は暦年中の個人による既存住宅の平均購入額で、評価額や価格指数とは異なります。
+- 人口と世帯は地域統計で統一しています。StatLine の 86292NED は世帯構成の内訳を調べるのに使えます。原表間で世帯数が異なる場合があります。
+
+## 地名から市を引く
+
+`cbs.regional.places_annual` は住所・建物登録簿（BAG）の居住地から市、州、地方を引くための表です。居住地名は重複するため、対象年と居住地コードで識別します。以下は地名から所属市の統計を引く例です。境界を取得する場合は同じ年の indicators_by_area_annual の area_code に municipality_code を結合します。市の人口や境界を居住地自体の値として扱わないでください。個別の住所や建物の座標は含みません。
+
+```sql
+SELECT p.place_code, p.place_name, p.municipality_code, p.municipality_name,
+       p.province_name, m.population AS municipality_population
+FROM cbs.regional.places_annual p
+JOIN cbs.regional.demographics_annual m
+  ON m.year = p.year AND m.area_code = p.municipality_code
+WHERE p.year = 2026 AND lower(p.place_name) = 'aadorp';
+```
+
+## 家計の金融統計を調べる
+
+`cbs.statline.categories` は各観測行の期間以外の分類を保持します。分類軸が複数あるときは軸ごとに条件を指定します。分類を絞らずに結合して合計すると二重計上になります。以下は全一般世帯の純資産の中央値を千ユーロからユーロに換算する例です。
+
+```sql
+SELECT o.year, o.amount * 1000 AS median_net_wealth_eur, o.period_status
+FROM cbs.statline.observations o
+JOIN cbs.statline.categories h USING (table_id, observation_id)
+JOIN cbs.statline.categories a USING (table_id, observation_id)
+WHERE o.table_id = '83834NED' AND o.measure_code = 'M000939'
+  AND h.dimension_code = 'KenmerkenVanHuishoudens' AND h.category_code = '1050010'
+  AND a.dimension_code = 'Vermogensbestanddelen' AND a.category_code = 'T001126'
+ORDER BY o.year;
+```
+
+## StatLine で全国と地域の推移を調べる
 
 ### 目録を検索する
 
@@ -44,6 +88,19 @@ CBS の [OData API](https://datasets.cbs.nl/odata/v1/CBS) から、下記の原�
 |消費者信頼感・景気判断・購買意欲|83694NED|2017|
 |公共図書館|70763ned|1999|
 |生乳の受け入れと乳製品生産|7425zuiv|1995|
+|世帯規模・構成・世帯内の地位|82905NED|1995|
+|世帯人員別の一般世帯数|70133ned|1995|
+|地域別の一般世帯構成|86292NED|2014|
+|居住地と市の対応（2026年）|86312NED|2026|
+|地域別の中古住宅平均取引価格|83625NED|1995|
+|人口の主要指標|85496NED|1950|
+|男女・年齢・婚姻状態別人口|7461bev|1950|
+|世帯属性別の資産・負債|83834NED|2006|
+|持ち家世帯の住宅ローン債務リスク|85162NED|2006|
+|地域別の家計所得勘定|85927NED|2015|
+|居住地と市の対応（2025年）|86097NED|2025|
+|居住地と市の対応（2024年）|85877NED|2024|
+|地域別の国民経済計算|85924NED|1995|
 
 - `cbs.statline.series` は収録原表のバージョン・対象期間・観測行数・出典です。
 - `cbs.statline.measures` は指標の分類・定義・単位です。原表IDと指標コードで観測値に結合できます。
@@ -77,11 +134,11 @@ JJ は年、KW は四半期、MM は月です。公共図書館の XX は同年�
 
 ### 取得と更新
 
-API キーは不要です。`uv run python -m pipelines.statline woning` で原表名・IDを検索できます。ビルド時に目録のバージョン、件数、更新日時、更新状況を照合します。保存済みのデータが一致すれば再利用し、変更があればその表を再取得します。キャッシュがない環境では全対象表を取得します。取得前後でバージョンが変わった場合、利用条件が CC BY 4.0 と異なる場合、観測件数が一致しない場合は停止します。新たな表を加えるときは pipelines/statline.py の TABLES、出典と各表の説明を更新します。現状では数値表の期間・性別・年齢に対応しています。
+API キーは不要です。`uv run python -m pipelines.statline woning` で原表名・IDを検索できます。ビルド時に目録のバージョン、件数、更新日時、更新状況を照合します。保存済みのデータが一致すれば再利用し、変更があればその表を再取得します。キャッシュがない環境では全対象表を取得します。取得前後でバージョンが変わった場合、利用条件が CC BY 4.0 と異なる場合、観測件数が一致しない場合は停止します。新たな表を加えるときは pipelines/statline.py の TABLES、出典と各表の説明を更新します。数値は amount、文字列は text_value に保持します。期間軸のない地名表の year は原表の対象年です。
 
 ## 地域統計と境界
 
-CBS の地域統計を全国（land）、市（gemeente）、地区（wijk）、近隣（buurt）ごとに調べられます。地域統計の6表では1行が1年の1地域です。合計するときは地域の種類と年を一つずつ選びます。地域統計の同じ年の表は year と area_code で結合できます。
+CBS の地域統計を全国（land）、市（gemeente）、地区（wijk）、近隣（buurt）ごとに調べられます。以下の地域統計6表では1行が1年の1地域です。合計するときは地域の種類と年を一つずつ選びます。地域統計の同じ年の表は year と area_code で結合できます。
 
 |cbs.regional の表|対象年|内容|
 |---|---|---|
@@ -150,7 +207,7 @@ uv と Git のある環境で `scripts/build.sh --local` を実行すると、�
 
 ## 出典と利用条件
 
-- CBS, [StatLine](https://datasets.cbs.nl/odata/v1/CBS/Datasets)。生乳・乳製品の原表 7425zuiv は © RVO、出典 CBS。全原表の識別子・表名・更新状況・件数などを目録に収録しました。観測値を含めた原表IDは上記の通りです。指標の階層を展開し、期間と区分のラベルを結合しました。
+- CBS, [StatLine](https://datasets.cbs.nl/odata/v1/CBS/Datasets)。地域別住宅取引 83625NED は CBS と Kadaster、地名は CBS による BAG の集計です。生乳・乳製品の原表 7425zuiv は © RVO、出典 CBS。全原表の識別子・表名・更新状況・件数などを目録に収録しました。観測値を含めた原表IDは上記の通りです。指標の階層を展開し、期間と区分のラベルを結合しました。
 - CBS, Kerncijfers wijken en buurten [2019](https://www.cbs.nl/nl-nl/maatwerk/2024/18/kerncijfers-wijken-en-buurten-2019)・[2020](https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2020)・[2021](https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2021)・[2022](https://www.cbs.nl/nl-nl/maatwerk/2025/13/kerncijfers-wijken-en-buurten-2022)・[2023](https://www.cbs.nl/nl-nl/maatwerk/2025/38/kerncijfers-wijken-en-buurten-2023)・[2024](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2024)・[2025](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2025)・[2026](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2026)。公表値から年齢区分を集計し、地域コードで結びました。
 - Wijk- en Buurtkaart [2024](https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1)・[2025](https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1)・[2026](https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1)。© Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026。EPSG:28992 から WGS 84 の経度・緯度に変換しました。
 - データは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。出典・年・ライセンスを表示し、加工した場合はその内容を示してください。コードは [MIT](LICENSE.md) です。
