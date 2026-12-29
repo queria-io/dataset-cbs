@@ -1,0 +1,132 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: statline.observations
+title:
+  ja: StatLine の全国統計の観測値
+  en: StatLine national observations
+description:
+  ja: 指標・期間・人口区分ごとの公表値です。年と月、総数と内訳、異なる基準年の指数は合計しません。
+  en: StatLine national observations from CBS.
+primary_key:
+- table_id
+- observation_id
+sources:
+- stat83474NED
+- stat85524NED
+- stat80590ned
+- stat85773NED
+- stat70675ned
+- stat83136NED
+- stat84575NED
+columns:
+- name: table_id
+  title:
+    ja: 原表ID
+    en: Source table ID
+  description:
+    ja: 統計表を識別するCBSの文字列。大文字と小文字を区別します。
+    en: Source table ID.
+- name: observation_id
+  title:
+    ja: 観測行ID
+    en: Observation ID within this version
+  description:
+    ja: 原表の同一バージョン内で行を識別する番号。改定時に変わることがあります。
+    en: Observation ID within this version.
+- name: measure_code
+  title:
+    ja: 指標コード
+    en: Measure code
+  description:
+    ja: 同じ原表の中で指標を区別します。表をまたぐときは原表IDを併用します。
+    en: Measure code.
+- name: period_code
+  title:
+    ja: 期間コード
+    en: CBS period code
+  description:
+    ja: 西暦年、期間の種類、通し番号をつないだCBSの期間識別子です。
+    en: CBS period code.
+- name: year
+  title:
+    ja: 統計年
+    en: Calendar year
+  description:
+    ja: 期間コードの先頭4桁で示される西暦年です。
+    en: Calendar year.
+- name: period_type
+  title:
+    ja: 期間の種類
+    en: Period type
+  description:
+    ja: JJは年、KWは四半期、MMは月、X0は2011年の再計算月を示します。
+    en: Period type.
+- name: period_name
+  title:
+    ja: 期間名
+    en: Period label
+  description:
+    ja: 対象年や月を示すオランダ語の原表記です。
+    en: Period label.
+- name: period_status
+  title:
+    ja: 期間の確定状況
+    en: Publication status of period
+  description:
+    ja: Definitiefは確定、Voorlopigは暫定を示します。
+    en: Publication status of period.
+- name: sex_code
+  title:
+    ja: 性別コード
+    en: Sex code
+  description:
+    ja: 労働統計の性別区分。T001038は総数で、区分のない表は空欄です。
+    en: Sex code.
+- name: sex_name
+  title:
+    ja: 性別区分
+    en: Sex category
+  description:
+    ja: 労働統計の性別区分の原表記。総数を含みます。
+    en: Sex category.
+- name: age_code
+  title:
+    ja: 年齢コード
+    en: Age group code
+  description:
+    ja: 労働統計の年齢区分。52052は15歳以上75歳未満です。
+    en: Age group code.
+- name: age_name
+  title:
+    ja: 年齢区分
+    en: Age group
+  description:
+    ja: 労働統計の年齢階級の原表記。上限の年齢を含みません。
+    en: Age group.
+- name: amount
+  title:
+    ja: 公表値
+    en: Published value in source units
+  description:
+    ja: 原表の単位で示す数値。非該当などは空欄でゼロと区別します。
+    en: Published value in source units.
+- name: value_attribute
+  title:
+    ja: 値の注記
+    en: Source value attribute
+  description:
+    ja: Noneは注記なし、Impossibleは非該当。原表の記号を保持します。
+    en: Source value attribute.
+- name: measure_name
+  title:
+    ja: 指標名
+    en: Measure with group hierarchy
+  description:
+    ja: 指標の分類を上位から並べ、末尾に原表の指標名を付けています。
+    en: Measure with group hierarchy.
+- name: unit
+  title:
+    ja: 単位
+    en: Original unit
+  description:
+    ja: 公表値の単位。千単位や百分率を原表の表記で示します。
+    en: Original unit.

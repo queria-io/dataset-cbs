@@ -1,6 +1,56 @@
-# オランダ中央統計局（CBS）の小地域統計と境界
+# オランダ中央統計局（CBS）の地域統計と StatLine 全国統計
 
-CBS の地域統計を全国（land）、市（gemeente）、地区（wijk）、近隣（buurt）ごとに調べられます。すべての表で1行が1年の1地域です。合計するときは地域の種類と年を一つずつ選びます。同じ年の表は year と area_code で結合できます。
+## StatLine で全国の推移を調べる
+
+CBS の [OData API](https://datasets.cbs.nl/odata/v1/CBS) から、下記の原表を取り込みます。各系列の開始時期は指標によって異なります。
+
+|分野|原表ID|開始年|
+|---|---|---|
+|人口・世帯の長期統計|85524NED|1899|
+|電力需給|84575NED|1929|
+|住宅家賃の上昇率|70675ned|1959|
+|消費者物価指数|83136NED|1969|
+|人口動態・国際移動|83474NED|1995|
+|中古住宅の取引|85773NED|1995|
+|労働参加・失業|80590ned|2003|
+
+- `cbs.statline.series` は収録原表のバージョン・対象期間・観測行数・出典です。
+- `cbs.statline.measures` は指標の分類・定義・単位です。原表IDと指標コードで観測値に結合できます。
+- `cbs.statline.observations` は原表の1観測につき1行です。行IDは改定で変わり得るため、比較には原表ID・指標コード・期間・性別・年齢区分を指定します。
+
+中古住宅の月別平均取引価格と、15歳以上75歳未満の男女計の季節調整済み失業率を調べます。価格は取引された住宅の構成にも左右されます。
+
+```sql
+SELECT period_code, measure_name, amount, unit, period_status
+FROM cbs.statline.observations
+WHERE period_type = 'MM' AND year >= 2024 AND amount IS NOT NULL
+  AND ((table_id = '85773NED' AND measure_code = 'M001534')
+    OR (table_id = '80590ned' AND measure_code = 'M004210'
+        AND sex_code = 'T001038' AND age_code = '52052'))
+ORDER BY period_code, table_id;
+```
+
+地域統計の全国人口と、StatLine の1月初めの人口を照合します。
+
+```sql
+SELECT p.year, p.population, s.amount, p.population - s.amount AS difference
+FROM cbs.regional.population_by_area_annual p
+LEFT JOIN cbs.statline.observations s
+  ON s.table_id = '83474NED' AND s.measure_code = 'M000098'
+ AND s.period_code = p.year || 'MM01'
+WHERE p.area_level = 'land'
+ORDER BY p.year;
+```
+
+JJ は年、KW は四半期、MM は月です。消費者物価指数の X0 は2012年以降との比較用に再計算された2011年の月次値です。基準年の異なる指数や総数と内訳を混ぜず、原表の単位を確認してください。Definitief は確定、Voorlopig と NaderVoorlopig は暫定です。値の注記 None は注記なし、Impossible は非該当です。非該当の値は NULL にしています。
+
+### 取得と更新
+
+API キーは不要です。`uv run python -m pipelines.statline woning` で原表名・IDを検索できます。ビルド時に各表の Properties を照合し、変更があれば再取得します。取得前後でバージョンが変わった場合、利用条件が CC BY 4.0 と異なる場合、観測件数が一致しない場合は停止します。新たな表を加えるときは pipelines/statline.py の TABLES、出典と各表の説明を更新します。現状では数値表の期間・性別・年齢に対応しています。
+
+## 地域統計と境界
+
+CBS の地域統計を全国（land）、市（gemeente）、地区（wijk）、近隣（buurt）ごとに調べられます。地域統計の6表では1行が1年の1地域です。合計するときは地域の種類と年を一つずつ選びます。地域統計の同じ年の表は year と area_code で結合できます。
 
 |cbs.regional の表|対象年|内容|
 |---|---|---|
@@ -69,6 +119,7 @@ uv と Git のある環境で `scripts/build.sh --local` を実行すると、�
 
 ## 出典と利用条件
 
+- CBS, [StatLine](https://datasets.cbs.nl/odata/v1/CBS/Datasets)。原表IDは上記の通りです。指標の階層を展開し、期間と区分のラベルを結合しました。
 - CBS, Kerncijfers wijken en buurten [2019](https://www.cbs.nl/nl-nl/maatwerk/2024/18/kerncijfers-wijken-en-buurten-2019)・[2020](https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2020)・[2021](https://www.cbs.nl/nl-nl/maatwerk/2024/11/kerncijfers-wijken-en-buurten-2021)・[2022](https://www.cbs.nl/nl-nl/maatwerk/2025/13/kerncijfers-wijken-en-buurten-2022)・[2023](https://www.cbs.nl/nl-nl/maatwerk/2025/38/kerncijfers-wijken-en-buurten-2023)・[2024](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2024)・[2025](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2025)・[2026](https://www.cbs.nl/nl-nl/maatwerk/2026/42/kerncijfers-wijken-en-buurten-2026)。公表値から年齢区分を集計し、地域コードで結びました。
 - Wijk- en Buurtkaart [2024](https://api.pdok.nl/cbs/wijken-en-buurten-2024/ogc/v1)・[2025](https://api.pdok.nl/cbs/wijken-en-buurten-2025/ogc/v1)・[2026](https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1)。© Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026。EPSG:28992 から WGS 84 の経度・緯度に変換しました。
 - データは [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) です。出典・年・ライセンスを表示し、加工した場合はその内容を示してください。コードは [MIT](LICENSE.md) です。

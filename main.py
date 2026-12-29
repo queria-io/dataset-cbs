@@ -2,10 +2,12 @@
 from dbt.cli.main import dbtRunner
 
 from pipelines.areas import fetch
+from pipelines import statline
 
 
 def main():
     fetch()
+    statline.fetch()
     runner = dbtRunner()
     for args in (["deps"], ["build"], ["docs", "generate"]):
         if not runner.invoke(args).success:

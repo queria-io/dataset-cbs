@@ -1,12 +1,12 @@
 {
   "name": "cbs",
   "title": {
-    "ja": "オランダ中央統計局（CBS）の小地域統計と境界",
-    "en": "Statistics Netherlands (CBS) regional statistics and boundaries"
+    "ja": "オランダ中央統計局（CBS）の地域統計と StatLine 全国統計",
+    "en": "Statistics Netherlands (CBS) regional and StatLine national statistics"
   },
   "description": {
-    "ja": "オランダの近隣、地区、市と全国の人口・世帯（2019〜2026年）、住宅・事業所・社会保障・生活施設への道路距離（2019〜2025年）、個人所得（2019〜2024年）です。2024〜2026年は境界付きの表もあります。出典は CBS、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
-    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026."
+    "ja": "StatLine の人口・労働・住宅・物価・電力の全国統計と、2019年以降の市・地区・近隣の統計です。2024〜2026年は境界も収録しています。出典は CBS、境界は © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026 です。",
+    "en": "CBS statistics on Dutch population, households, housing, income, businesses, benefits and access to services from 2019. Reprojected boundaries © Kadaster / Centraal Bureau voor de Statistiek, 2024, 2025, 2026. StatLine series cover population, labour, housing, consumer prices and electricity."
   },
   "topics": {
     "ja": [
@@ -18,7 +18,11 @@
       "世帯",
       "事業所",
       "社会保障",
-      "施設までの距離"
+      "施設までの距離",
+      "StatLine",
+      "雇用",
+      "消費者物価",
+      "電力"
     ],
     "en": [
       "Netherlands",
@@ -29,7 +33,11 @@
       "households",
       "businesses",
       "social security",
-      "access to services"
+      "access to services",
+      "StatLine",
+      "employment",
+      "consumer prices",
+      "electricity"
     ]
   },
   "language": "ja",
@@ -101,6 +109,41 @@
       "id": "map2026",
       "title": "Wijk- en Buurtkaart 2026",
       "url": "https://api.pdok.nl/cbs/wijken-en-buurten-2026/ogc/v1"
+    },
+    {
+      "id": "stat83474NED",
+      "title": "CBS StatLine 83474NED 人口動態・国際移動",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83474NED"
+    },
+    {
+      "id": "stat85524NED",
+      "title": "CBS StatLine 85524NED 人口・世帯の長期統計",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85524NED"
+    },
+    {
+      "id": "stat80590ned",
+      "title": "CBS StatLine 80590ned 労働参加・失業",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/80590ned"
+    },
+    {
+      "id": "stat85773NED",
+      "title": "CBS StatLine 85773NED 中古住宅の取引",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/85773NED"
+    },
+    {
+      "id": "stat70675ned",
+      "title": "CBS StatLine 70675ned 住宅家賃の上昇率",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/70675ned"
+    },
+    {
+      "id": "stat83136NED",
+      "title": "CBS StatLine 83136NED 消費者物価指数",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/83136NED"
+    },
+    {
+      "id": "stat84575NED",
+      "title": "CBS StatLine 84575NED 電力需給",
+      "url": "https://datasets.cbs.nl/odata/v1/CBS/84575NED"
     }
   ],
   "contributors": [
